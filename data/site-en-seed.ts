@@ -57,16 +57,16 @@ export const siteDataEnSeed = {
     ],
     highlights: [
       {
-        title: "Community",
-        description: "A travel crew shaped around connection, trust and shared recall.",
+        title: "The group",
+        description: "We travel together and stay in touch after the trip.",
       },
       {
-        title: "Carnival experiences",
-        description: "Trips built around emotion, music and the movement of carnival culture.",
+        title: "The carnival",
+        description: "Every trip is built around the carnival's dates and programme.",
       },
       {
-        title: "Caribbean vibes",
-        description: "Soca, diaspora spirit and cultural immersion woven into every detail.",
+        title: "Caribbean culture",
+        description: "Soca, music and the diaspora: that's what brings us together.",
       },
     ] satisfies Highlight[],
   },
@@ -95,16 +95,16 @@ export const siteDataEnSeed = {
     },
   ] satisfies DestinationPreview[],
   video: {
-    eyebrow: "Crew atmosphere",
-    title: "See the vibe.",
+    eyebrow: "Videos",
+    title: "On camera.",
     description:
-      "Road arrivals, costume colour, late-night recall and the kind of shared energy that turns a trip into something people talk about long after the weekend ends.",
+      "",
     videos: [
       { title: "Rotterdam arrival", poster: "/Rotterdam/fsc-rotterdam-road.jpg" },
-      { title: "London road call", poster: "/London/nhc2.jpg" },
-      { title: "Crew afterglow", poster: "/fsc-crew-1.jpg" },
+      { title: "Notting Hill, London", poster: "/London/nhc2.jpg" },
+      { title: "The crew", poster: "/fsc-crew-1.jpg" },
     ] satisfies VideoShowcaseItem[],
-    cta: { label: "Watch the energy", href: "https://www.instagram.com/frenchsocacrew/" },
+    cta: { label: "More on Instagram", href: "https://www.instagram.com/frenchsocacrew/" },
   },
   testimonials: [
     {

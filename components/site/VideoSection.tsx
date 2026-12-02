@@ -93,10 +93,6 @@ export function VideoSection({
         <Reveal delay={0.08}>
           <div className="mt-8 grid gap-4 lg:grid-cols-[1.18fr_0.82fr] lg:gap-5">
             <div className="theme-border theme-panel-soft relative overflow-hidden rounded-[2.1rem] border p-2.5 sm:rounded-[2.6rem] sm:p-4">
-              <div className="theme-border theme-panel-dark text-muted absolute left-4 top-4 z-20 rounded-full border px-3 py-1.5 text-[9px] uppercase tracking-[0.24em] backdrop-blur-md sm:left-6 sm:top-6 sm:px-4 sm:py-2 sm:text-[10px] sm:tracking-[0.28em]">
-                {copy.featured}
-              </div>
-
               <div className="media-cut relative min-h-[22rem] overflow-hidden rounded-[1.7rem] sm:min-h-[36rem] sm:rounded-[2.1rem] lg:min-h-[42rem]">
                 <AnimatePresence mode="wait">
                   <motion.div
@@ -134,15 +130,9 @@ export function VideoSection({
                 <div className="absolute inset-x-4 bottom-4 z-20 sm:inset-x-7 sm:bottom-7">
                   <div className="grid gap-4 lg:grid-cols-[1fr_auto] lg:items-end">
                     <div className="max-w-2xl">
-                      <div className="text-[9px] uppercase tracking-[0.24em] text-[var(--accent)] sm:text-[11px] sm:tracking-[0.32em]">
-                        Reel 0{activeIndex + 1}
-                      </div>
-                      <div className="display-font theme-text-strong mt-2.5 max-w-[9ch] text-[clamp(1.9rem,8vw,4.8rem)] uppercase leading-[0.88]">
+                      <div className="display-font theme-text-strong max-w-[9ch] text-[clamp(1.9rem,8vw,4.8rem)] uppercase leading-[0.88]">
                         {activeVideo.title}
                       </div>
-                      <p className="text-muted mt-3 max-w-[32ch] text-xs leading-5 sm:text-base sm:leading-7">
-                        {copy.activeDescription}
-                      </p>
                     </div>
 
                     <button
@@ -189,15 +179,12 @@ export function VideoSection({
                       </div>
                       {item.src ? (
                         <div className="absolute bottom-3 left-3 rounded-full border border-white/14 bg-black/45 px-2 py-1 text-[8px] uppercase tracking-[0.18em] text-white/80 backdrop-blur-sm sm:bottom-4 sm:left-4 sm:text-[9px]">
-                          Vidéo
+                          {locale === "en" ? "Video" : "Vidéo"}
                         </div>
                       ) : null}
                     </div>
                     <div className="px-1 pb-1 pt-3 sm:pt-4">
-                      <div className="text-[9px] uppercase tracking-[0.2em] text-[var(--accent)] sm:text-[10px] sm:tracking-[0.24em]">
-                        {copy.reel}
-                      </div>
-                      <div className="display-font theme-text-strong mt-1.5 text-[0.98rem] uppercase leading-none sm:mt-2 sm:text-[1.15rem]">
+                      <div className="display-font theme-text-strong text-[0.98rem] uppercase leading-none sm:text-[1.15rem]">
                         {item.title}
                       </div>
                     </div>

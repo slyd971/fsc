@@ -25,16 +25,16 @@ const iconMap = {
 
 const heroChorusByLocale = {
   fr: [
-    "Mouvement soca",
-    "Émotion carnaval",
-    "Énergie diaspora",
-    "Roads premium",
+    "Soca",
+    "Carnaval",
+    "Diaspora caribéenne",
+    "Voyages en groupe",
   ],
   en: [
-    "Soca movement",
-    "Carnival emotion",
-    "Diaspora energy",
-    "Premium roads",
+    "Soca",
+    "Carnival",
+    "Caribbean diaspora",
+    "Group trips",
   ],
 } as const;
 

@@ -16,7 +16,7 @@ export default async function TripsPage() {
     eyebrow: "Destinations",
     title: "Choisis ta road.",
     description:
-      "Un aperçu premium de nos destinations à la une, pensé pour s'étendre à mesure que d'autres roads, îles et formats d'événements rejoignent le calendrier.",
+      "Nos prochains départs. D'autres destinations arrivent bientôt.",
   };
 
   return (
