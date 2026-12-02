@@ -141,47 +141,11 @@ export const siteDataEnSeed = {
       "A visual archive of road moments, crew warmth and destination energy, curated with the rhythm and atmosphere the brand deserves.",
     items: [
       {
-        id: "trip-1",
-        title: "Departure mood",
-        tag: { title: "Paris", slug: "paris" },
-        image:
-          "https://images.unsplash.com/photo-1517457373958-b7bdd4587205?auto=format&fit=crop&w=1000&q=80",
-        alt: "Travelers arriving together with luggage in a bright terminal",
-        size: "landscape",
-      },
-      {
         id: "carnival-1",
         title: "West road",
         tag: { title: "London", slug: "london" },
         image: "/London/nhc3.jpg",
         alt: "French Soca Crew road moment in London",
-        size: "landscape",
-      },
-      {
-        id: "party-1",
-        title: "Night session",
-        tag: { title: "Parties", slug: "parties" },
-        image:
-          "https://images.unsplash.com/photo-1429962714451-bb934ecdc4ec?auto=format&fit=crop&w=1000&q=80",
-        alt: "Party crowd with haze and lights",
-        size: "square",
-      },
-      {
-        id: "crew-1",
-        title: "Lake side linkup",
-        tag: { title: "Geneva", slug: "geneva" },
-        image:
-          "https://images.unsplash.com/photo-1511632765486-a01980e01a18?auto=format&fit=crop&w=1000&q=80",
-        alt: "Group smiling together at an event",
-        size: "portrait",
-      },
-      {
-        id: "trip-2",
-        title: "City touch-down",
-        tag: { title: "Paris", slug: "paris" },
-        image:
-          "https://images.unsplash.com/photo-1469474968028-56623f02e42e?auto=format&fit=crop&w=1000&q=80",
-        alt: "Travelers overlooking a cityscape",
         size: "landscape",
       },
       {
@@ -191,24 +155,6 @@ export const siteDataEnSeed = {
         image: "/London/nhc1.jpg",
         alt: "French Soca Crew carnival energy in London",
         size: "portrait",
-      },
-      {
-        id: "party-2",
-        title: "Late energy",
-        tag: { title: "Parties", slug: "parties" },
-        image:
-          "https://images.unsplash.com/photo-1499364615650-ec38552f4f34?auto=format&fit=crop&w=1000&q=80",
-        alt: "DJ and party lights in an intimate venue",
-        size: "landscape",
-      },
-      {
-        id: "crew-2",
-        title: "Crew escape",
-        tag: { title: "Geneva", slug: "geneva" },
-        image:
-          "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=1000&q=80",
-        alt: "Friends laughing together outdoors",
-        size: "square",
       },
       {
         id: "rotterdam-1",
@@ -306,8 +252,7 @@ export const destinationPagesEnSeed: Record<DestinationPreview["slug"], Destinat
         date: "Friday · Arrival day",
         description:
           "A smooth touch-down block for arrivals, check-in flow and the first shared meet-up before the city starts moving at night.",
-        image:
-          "https://images.unsplash.com/photo-1517457373958-b7bdd4587205?auto=format&fit=crop&w=1200&q=80",
+        image: "/Rotterdam/20250727_162600(0).jpg",
         includes: ["Welcome meetup", "Crew coordination", "Trip briefing"],
       },
       {
@@ -315,8 +260,7 @@ export const destinationPagesEnSeed: Record<DestinationPreview["slug"], Destinat
         date: "Saturday · Main road day",
         description:
           "The heart of the weekend: parade atmosphere, city motion and curated gathering points that keep the crew connected through the day.",
-        image:
-          "https://images.unsplash.com/photo-1511578314322-379afb476865?auto=format&fit=crop&w=1200&q=80",
+        image: "/Rotterdam/20250727_162632.jpg",
         includes: ["Group guidance", "Key meetup points", "On-site crew support"],
       },
       {
@@ -324,8 +268,7 @@ export const destinationPagesEnSeed: Record<DestinationPreview["slug"], Destinat
         date: "Saturday night · Night session",
         description:
           "A late-night extension of the road with selected links, crew momentum and premium options shaped around the strongest energy of the weekend.",
-        image:
-          "https://images.unsplash.com/photo-1507874457470-272b3c8d8ee2?auto=format&fit=crop&w=1200&q=80",
+        image: "/Rotterdam/20250726_183436.jpg",
         includes: ["Party curation", "Optional add-ons", "Shared crew atmosphere"],
       },
     ],
@@ -396,8 +339,7 @@ export const destinationPagesEnSeed: Record<DestinationPreview["slug"], Destinat
         date: "Evenings · After-hours rhythm",
         description:
           "Selected parties, late sessions and extra links that extend the experience beyond the daytime road and keep the momentum alive after dark.",
-        image:
-          "https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?auto=format&fit=crop&w=1200&q=80",
+        image: "/London/nhc2.jpg",
         includes: ["Event recommendations", "Optional party access", "Crew follow-through"],
       },
     ],

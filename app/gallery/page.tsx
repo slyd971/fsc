@@ -40,7 +40,7 @@ export default async function GalleryPage() {
 
       <section className="relative py-12 md:py-20">
         <div className="section-shell">
-          <GalleryGrid items={items} />
+          <GalleryGrid items={items} locale="fr" />
         </div>
       </section>
     </main>

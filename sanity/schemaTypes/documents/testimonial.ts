@@ -39,8 +39,8 @@ export default defineType({
     }),
     defineField({ name: "role", title: "Profil", description: "Ex. « Voyageuse Rotterdam »", type: "localizedString", group: "content" }),
     defineField({ name: "city", title: "Ville / trip", type: "localizedString", group: "content" }),
-    defineField({ name: "moment", title: "Moment marquant", description: "Ex. « J'Ouvert à Londres »", type: "localizedString", group: "content" }),
-    defineField({ name: "accent", title: "Mot-clé", description: "Un mot qui résume l'expérience.", type: "localizedString", group: "content" }),
+    defineField({ name: "moment", title: "Moment marquant", description: "Ex. « J'Ouvert à Londres »", type: "localizedString", group: "content", hidden: true }),
+    defineField({ name: "accent", title: "Mot-clé", description: "Un mot qui résume l'expérience.", type: "localizedString", group: "content", hidden: true }),
     defineField({
       name: "featured",
       title: "Mettre en avant",

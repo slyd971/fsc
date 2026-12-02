@@ -48,7 +48,7 @@ Chaque texte a deux cases côte à côte : 🇫🇷 Français et 🇬🇧 Englis
   - Email : `mailto:contact@exemple.com`
   - Téléphone : `tel:+336XXXXXXXX`
 
-Le formulaire de contact du site envoie les demandes vers ce WhatsApp (ou vers l'email s'il n'y a pas de WhatsApp).
+Le bouton « Réserver sur WhatsApp » de la section contact ouvre ce WhatsApp.
 
 ### Ajouter un trip
 
