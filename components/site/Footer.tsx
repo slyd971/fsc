@@ -48,7 +48,7 @@ export function Footer({ brand, navigation, contact }: FooterProps) {
       <div className="section-shell relative">
         <div className="grid gap-10 sm:grid-cols-2 md:grid-cols-[1.2fr_0.8fr_1fr] md:gap-12">
           <div className="sm:col-span-2 md:col-span-1">
-            <div className="section-title text-[clamp(2.8rem,6vw,4.8rem)]">{brand.name}</div>
+            <div className="section-title brand-font text-[clamp(2.8rem,6vw,4.8rem)]">{brand.name}</div>
             <p className="text-muted mt-4 max-w-md text-sm leading-7 md:text-base">
               {brand.tagline}
             </p>

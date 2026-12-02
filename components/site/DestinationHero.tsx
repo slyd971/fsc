@@ -45,7 +45,7 @@ export function DestinationHero({
               {eyebrow}
             </div>
 
-            <h1 className="section-title mt-4 max-w-4xl text-[clamp(3.4rem,8vw,7rem)]">
+            <h1 className="section-title brand-font mt-4 max-w-4xl text-[clamp(3.4rem,8vw,7rem)]">
               {title}
             </h1>
 

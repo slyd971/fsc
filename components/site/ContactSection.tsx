@@ -52,15 +52,10 @@ export function ContactSection({
 
   return (
     <section
-      className="theme-border relative overflow-hidden border-t px-4 py-14 sm:px-8 sm:py-22 lg:px-12 lg:py-28"
+      className="section-inverse relative overflow-hidden px-4 py-14 sm:px-8 sm:py-22 lg:px-12 lg:py-28"
       id="contact"
     >
-      <div className="theme-section-contact-bg absolute inset-0" />
-      <div className="theme-section-contact-overlay absolute inset-0" />
-      <div className="grain-overlay" />
-      <div className="paper-texture opacity-60" />
-
-      <div className="section-shell relative z-10">
+      <div className="section-inverse-scope section-shell relative z-10">
         <Reveal>
           <div className="grid gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:items-end lg:gap-16">
               <div>

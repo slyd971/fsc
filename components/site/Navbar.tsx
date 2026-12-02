@@ -60,7 +60,7 @@ export function Navbar({ navigation, brand }: NavbarProps) {
               aria-label={copy.goHome}
             >
               <div className="premium-chip flex h-10 w-10 items-center justify-center">
-                <span className="display-font text-lg leading-none text-[var(--accent)]">
+                <span className="display-font brand-font text-lg leading-none text-[var(--accent)]">
                   {brand.mark}
                 </span>
               </div>
@@ -71,12 +71,12 @@ export function Navbar({ navigation, brand }: NavbarProps) {
               className="hidden items-center gap-3 transition-all duration-300 lg:flex"
             >
               <div className="premium-chip flex h-11 w-11 items-center justify-center">
-                <span className="display-font text-xl leading-none text-[var(--accent)]">
+                <span className="display-font brand-font text-xl leading-none text-[var(--accent)]">
                   {brand.mark}
                 </span>
               </div>
               <div>
-                <div className="display-font text-xl uppercase leading-none tracking-[0.2em] md:text-2xl">
+                <div className="display-font brand-font text-xl uppercase leading-none tracking-[0.2em] md:text-2xl">
                   {brand.name}
                 </div>
                 <div className="text-muted-soft hidden text-[10px] uppercase tracking-[0.34em] md:block">

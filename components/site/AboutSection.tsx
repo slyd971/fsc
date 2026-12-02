@@ -96,7 +96,7 @@ export function AboutSection({
               </div>
 
               <div className="mt-8 max-w-2xl">
-                <p className="display-font theme-text-strong text-[clamp(1.2rem,2.15vw,1.8rem)] leading-[1.06]">
+                <p className="theme-text-strong text-[clamp(1.15rem,1.9vw,1.6rem)] font-medium leading-[1.3]">
                   {about.intro}
                 </p>
               </div>
