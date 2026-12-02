@@ -1,6 +1,7 @@
 import { EarthGlobeIcon } from "@sanity/icons";
 import { defineField, defineType } from "sanity";
-import { documentGroups, readOnlyForContributors } from "@/sanity/lib/editorial";
+import { maxChars } from "@/sanity/lib/mediaRules";
+import { documentGroups } from "@/sanity/lib/editorial";
 
 export default defineType({
   name: "trip",
@@ -38,16 +39,19 @@ export default defineType({
     }),
     defineField({
       name: "slug",
-      title: "Slug",
-      description: "URL publique du trip. Réservé aux admins.",
+      title: "Adresse de la page (URL)",
+      description: "Ex. london-carnival → frenchsocacrew.com/trips/london-carnival",
       type: "localizedSlug",
-      group: "settings",
-      readOnly: readOnlyForContributors,
+      group: "content",
+      validation: (Rule) =>
+        Rule.custom((value?: { fr?: { current?: string } }) =>
+          value?.fr?.current ? true : "Clique sur « Generate » pour créer l'URL du trip.",
+        ),
     }),
     defineField({ name: "city", title: "Ville", type: "localizedString", group: "content" }),
-    defineField({ name: "eyebrow", title: "Sur-titre", description: "Courte accroche au-dessus du titre (ex. « Carnaval d'été »).", type: "localizedString", group: "content" }),
-    defineField({ name: "description", title: "Description courte", type: "localizedText", group: "content" }),
-    defineField({ name: "heroDescription", title: "Texte du hero", type: "localizedText", group: "content" }),
+    defineField({ name: "eyebrow", title: "Sur-titre", description: "Courte accroche au-dessus du titre (ex. « Carnaval d'été »).", type: "localizedString", group: "content", validation: (Rule) => Rule.custom(maxChars(50)).warning() }),
+    defineField({ name: "description", title: "Description courte", type: "localizedText", group: "content", validation: (Rule) => Rule.custom(maxChars(220)).warning() }),
+    defineField({ name: "heroDescription", title: "Texte du hero", type: "localizedText", group: "content", validation: (Rule) => Rule.custom(maxChars(300)).warning() }),
     defineField({
       name: "image",
       title: "Image de carte",
@@ -63,7 +67,7 @@ export default defineType({
       type: "mediaItem",
       group: "media",
     }),
-    defineField({ name: "badge", title: "Badge", description: "Petite étiquette sur la carte (ex. « Complet », « Nouveau »).", type: "localizedString", group: "content" }),
+    defineField({ name: "badge", title: "Badge", description: "Petite étiquette sur la carte (ex. « Complet », « Nouveau »).", type: "localizedString", group: "content", validation: (Rule) => Rule.custom(maxChars(22)).warning() }),
     defineField({ name: "introTitle", title: "Titre d'introduction", type: "localizedString", group: "content" }),
     defineField({ name: "introParagraphs", title: "Paragraphes d'introduction", type: "array", of: [{ type: "localizedText" }], group: "content" }),
     defineField({

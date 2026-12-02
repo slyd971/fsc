@@ -1,4 +1,5 @@
 import { defineField, defineType } from "sanity";
+import { maxChars } from "@/sanity/lib/mediaRules";
 import { objectFieldsets } from "@/sanity/lib/editorial";
 
 export default defineType({
@@ -17,7 +18,7 @@ export default defineType({
   },
   fields: [
     defineField({ name: "eyebrow", title: "Sur-titre", type: "localizedString", fieldset: "content" }),
-    defineField({ name: "title", title: "Titre", type: "localizedString", fieldset: "content" }),
+    defineField({ name: "title", title: "Titre", type: "localizedString", fieldset: "content", validation: (Rule) => Rule.custom(maxChars(40)).warning() }),
     defineField({ name: "body", title: "Texte", type: "localizedText", fieldset: "content" }),
     defineField({ name: "items", title: "Vidéos", description: "La première vidéo est mise en avant. Glisse-dépose pour changer l'ordre.", type: "array", of: [{ type: "videoMediaItem" }], fieldset: "media" }),
     defineField({ name: "cta", title: "Bouton", type: "cta", fieldset: "content" }),

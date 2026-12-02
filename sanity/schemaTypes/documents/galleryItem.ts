@@ -1,5 +1,6 @@
 import { ImageIcon } from "@sanity/icons";
 import { defineField, defineType } from "sanity";
+import { maxChars } from "@/sanity/lib/mediaRules";
 import { documentGroups } from "@/sanity/lib/editorial";
 
 export default defineType({
@@ -29,7 +30,10 @@ export default defineType({
       description: "Petit titre affiché dans la galerie. Renseigne FR et EN.",
       type: "localizedString",
       group: "content",
-      validation: (Rule) => Rule.required().error("Ajoute un titre pour cette photo."),
+      validation: (Rule) => [
+        Rule.required().error("Ajoute un titre pour cette photo."),
+        Rule.custom(maxChars(60)).warning(),
+      ],
     }),
     defineField({
       name: "tag",

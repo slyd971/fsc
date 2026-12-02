@@ -9,6 +9,7 @@ import {
 } from "@/data/site";
 import { siteDataEnSeed, destinationPagesEnSeed } from "@/data/site-en-seed";
 import { defaultLocale, type Locale } from "@/lib/i18n";
+import { stegaClean } from "next-sanity";
 import { client, getSanityFetchOptions } from "@/sanity/lib/client";
 import { urlFor } from "@/sanity/lib/image";
 import { sanityFetch } from "@/sanity/lib/live";
@@ -528,6 +529,27 @@ function mapBlockTestimonials(
   return mapped?.length ? mapped : fallback;
 }
 
+// Values used for logic (links, icons, layout options, URLs) must stay exact:
+// draft preview adds invisible edit markers to strings, so strip them here.
+const TECHNICAL_KEYS = new Set(["href", "icon", "size", "variant", "current", "imageUrl", "videoUrl", "_type", "_id"]);
+
+function cleanTechnicalValues<T>(value: T): T {
+  if (Array.isArray(value)) {
+    return value.map(cleanTechnicalValues) as T;
+  }
+
+  if (value && typeof value === "object") {
+    return Object.fromEntries(
+      Object.entries(value).map(([key, entry]) => [
+        key,
+        TECHNICAL_KEYS.has(key) && typeof entry === "string" ? stegaClean(entry) : cleanTechnicalValues(entry),
+      ]),
+    ) as T;
+  }
+
+  return value;
+}
+
 async function safeFetch<T>(
   query: string,
   params: Record<string, unknown> = {},
@@ -545,10 +567,10 @@ async function safeFetch<T>(
         tags: ["sanity", ...tags],
       });
 
-      return data as T;
+      return cleanTechnicalValues(data as T);
     }
 
-    return await client.fetch<T>(query, params, getSanityFetchOptions(tags));
+    return cleanTechnicalValues(await client.fetch<T>(query, params, getSanityFetchOptions(tags)));
   } catch (error) {
     console.error("[sanity] fetch failed, falling back to seed content", { tags, error });
     return null;

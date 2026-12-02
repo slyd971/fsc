@@ -1,5 +1,5 @@
 import { defineField, defineType } from "sanity";
-import { readOnlyForContributors } from "@/sanity/lib/editorial";
+import { lockedOnceSetForContributors } from "@/sanity/lib/editorial";
 import BilingualInput from "@/sanity/components/BilingualInput";
 
 export default defineType({
@@ -17,18 +17,18 @@ export default defineType({
     defineField({
       name: "fr",
       title: "🇫🇷 URL française",
-      description: "Générée depuis le titre. Réservé aux admins.",
+      description: "Clique sur « Generate » pour la créer depuis le titre. Elle est ensuite verrouillée pour ne pas casser les liens (modifiable par un admin).",
       type: "slug",
       options: { source: "title.fr" },
-      readOnly: readOnlyForContributors,
+      readOnly: lockedOnceSetForContributors,
     }),
     defineField({
       name: "en",
       title: "🇬🇧 URL anglaise",
-      description: "Générée depuis le titre. Réservé aux admins.",
+      description: "Idem en anglais. Laisse vide pour réutiliser l'URL française.",
       type: "slug",
       options: { source: "title.en" },
-      readOnly: readOnlyForContributors,
+      readOnly: lockedOnceSetForContributors,
     }),
   ],
 });

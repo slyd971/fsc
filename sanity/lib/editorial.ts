@@ -44,6 +44,17 @@ export function readOnlyForContributors({currentUser}: StudioContext) {
   return !isAdminUser(currentUser)
 }
 
+/**
+ * Contributors can generate a URL once (new document), then it is locked so a
+ * published link is never broken by accident. Admins can always edit it.
+ */
+export function lockedOnceSetForContributors({
+  currentUser,
+  value,
+}: StudioContext & {value?: {current?: string}}) {
+  return !isAdminUser(currentUser) && Boolean(value?.current)
+}
+
 export function isSingletonDocumentId(documentId?: string) {
   return Object.values(singletonDocumentIds).includes(documentId as (typeof singletonDocumentIds)[keyof typeof singletonDocumentIds])
 }

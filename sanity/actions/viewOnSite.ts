@@ -1,7 +1,7 @@
 import {LaunchIcon} from '@sanity/icons'
 import type {DocumentActionComponent, SanityDocument} from 'sanity'
+import {siteUrl} from '../../lib/site-url'
 
-const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || 'https://frenchsocacrew.com').replace(/\/+$/, '')
 
 type SlugValue = {fr?: {current?: string}; en?: {current?: string}}
 
@@ -49,7 +49,7 @@ export const viewOnSiteAction: DocumentActionComponent = (props) => {
       : "Publie d'abord ce contenu pour le voir sur le site",
     disabled: !props.published,
     onHandle: () => {
-      window.open(`${SITE_URL}${path}`, '_blank', 'noopener,noreferrer')
+      window.open(`${siteUrl}${path}`, '_blank', 'noopener,noreferrer')
       props.onComplete()
     },
   }

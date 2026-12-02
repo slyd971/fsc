@@ -1,4 +1,5 @@
 import { defineField, defineType } from "sanity";
+import { maxChars } from "@/sanity/lib/mediaRules";
 import { objectFieldsets } from "@/sanity/lib/editorial";
 
 export default defineType({
@@ -17,9 +18,9 @@ export default defineType({
   },
   fields: [
     defineField({ name: "microLabel", title: "Petite phrase au-dessus du titre", type: "localizedString", fieldset: "content" }),
-    defineField({ name: "eyebrow", title: "Sur-titre", description: "Courte accroche affichée au-dessus du titre.", type: "localizedString", fieldset: "content" }),
-    defineField({ name: "title", title: "Titre principal", type: "localizedString", fieldset: "content" }),
-    defineField({ name: "body", title: "Texte d'introduction", type: "localizedText", fieldset: "content" }),
+    defineField({ name: "eyebrow", title: "Sur-titre", description: "Courte accroche affichée au-dessus du titre.", type: "localizedString", fieldset: "content", validation: (Rule) => Rule.custom(maxChars(90)).warning() }),
+    defineField({ name: "title", title: "Titre principal", type: "localizedString", fieldset: "content", validation: (Rule) => Rule.custom(maxChars(40)).warning() }),
+    defineField({ name: "body", title: "Texte d'introduction", type: "localizedText", fieldset: "content", validation: (Rule) => Rule.custom(maxChars(240)).warning() }),
     defineField({ name: "backgroundWord", title: "Mot décoratif en fond", description: "Un seul mot, en grand et en transparence (ex. ROAD).", type: "localizedString", fieldset: "content" }),
     defineField({ name: "media", title: "Photo de fond", type: "mediaItem", fieldset: "media" }),
     defineField({ name: "primaryCta", title: "Bouton principal", type: "cta", fieldset: "content" }),

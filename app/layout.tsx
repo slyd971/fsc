@@ -1,4 +1,7 @@
 import type { Metadata } from "next";
+import { draftMode } from "next/headers";
+import { VisualEditing } from "next-sanity/visual-editing";
+import { DraftModeBanner } from "@/components/site/DraftModeBanner";
 import "./globals.css";
 import { LocaleHtmlController } from "@/components/site/LocaleHtmlController";
 import { SiteChrome } from "@/components/site/SiteChrome";
@@ -31,7 +34,11 @@ export default async function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const [shellFr, shellEn] = await Promise.all([getSiteShell("fr"), getSiteShell("en")]);
+  const [shellFr, shellEn, draft] = await Promise.all([
+    getSiteShell("fr"),
+    getSiteShell("en"),
+    draftMode(),
+  ]);
 
   return (
     <html lang="fr" data-theme="island-daylight" data-font-preset="default">
@@ -41,6 +48,12 @@ export default async function RootLayout({
           {children}
         </SiteChrome>
         <SanityLive />
+        {draft.isEnabled ? (
+          <>
+            <VisualEditing />
+            <DraftModeBanner />
+          </>
+        ) : null}
       </body>
     </html>
   );

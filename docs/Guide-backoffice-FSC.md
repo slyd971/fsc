@@ -19,11 +19,12 @@ Connectez-vous avec le compte (Google, GitHub ou email) qui a été invité sur 
 | 📄 **Textes des pages** | L'introduction des pages « Trips » et « Galerie » |
 | ⚙️ **Réglages du site** | Coordonnées (WhatsApp, email, Instagram), menu du haut, réseaux sociaux |
 
-## 3. La règle d'or : modifier → Publier → Voir sur le site
+## 3. La règle d'or : modifier → prévisualiser → Publier
 
 1. Ouvrez un élément et modifiez les champs. Tout est enregistré automatiquement **en brouillon** : rien n'est visible sur le site.
-2. Cliquez sur le bouton vert **Publish** (en bas à droite). C'est seulement à ce moment-là que le site change.
-3. Cliquez sur la flèche à côté de Publish puis **Voir sur le site** pour vérifier le résultat (comptez jusqu'à 1 minute de mise à jour).
+2. Pour voir le résultat avant de publier, ouvrez l'onglet **Aperçu en direct** (en haut du Studio). Le site s'affiche avec vos brouillons ; cliquez sur un texte ou une photo du site pour ouvrir directement le champ à modifier.
+3. Cliquez sur le bouton vert **Publish** (en bas à droite). C'est seulement à ce moment-là que le site public change.
+4. Option : la flèche à côté de Publish → **Voir sur le site** ouvre la page publique (comptez jusqu'à 1 minute de mise à jour).
 
 En cas d'erreur, l'onglet **History** (horloge en haut à droite) permet de revenir à une version précédente.
 
@@ -53,7 +54,7 @@ Le formulaire de contact du site envoie les demandes vers ce WhatsApp (ou vers l
 
 🌍 **Trips** → bouton **+** en haut de la liste.
 
-Remplissez au minimum : **Titre**, **Image de carte**, **Description courte**. Dans l'onglet **Réglages**, l'**Ordre d'affichage** définit la position (1 = en premier). L'adresse de la page (URL) est créée par un administrateur.
+Remplissez au minimum : **Titre**, **Image de carte**, **Description courte**, puis cliquez sur **Generate** dans **Adresse de la page (URL)**. L'URL est ensuite verrouillée pour ne jamais casser un lien déjà partagé (un administrateur peut la changer). Dans l'onglet **Réglages**, l'**Ordre d'affichage** définit la position (1 = en premier).
 
 ### Ajouter des photos à la galerie
 
@@ -71,8 +72,7 @@ Pour importer beaucoup de photos d'un coup, demandez à l'administrateur (import
 
 🏠 **Page d'accueil** → **Sections de la page** → cliquez sur la section.
 
-- Modifiez le contenu d'une section existante plutôt que de la supprimer.
-- L'ordre des sections de l'accueil est fixe : les déplacer ne change rien.
+- Les sections sont fixes : on modifie leurs textes, photos et vidéos, mais on ne peut ni en ajouter, ni en supprimer, ni les déplacer (pour ne pas casser la mise en page).
 - Dans les sections Trips, Galerie et Témoignages, **laissez la liste vide** pour afficher automatiquement tous les trips, les photos les plus récentes et tous les témoignages. Remplissez-la seulement pour choisir une sélection précise.
 
 ### Ajouter une vidéo
@@ -83,12 +83,50 @@ Pour importer beaucoup de photos d'un coup, demandez à l'administrateur (import
 - Un lien de page Instagram, TikTok ou YouTube **ne fonctionne pas** : il faut le fichier vidéo lui-même.
 - Ajoutez toujours une image de couverture.
 
-## 6. Formats conseillés
+## 6. Consignes de format (vérifiées automatiquement)
 
-| | Format | Taille |
-|---|---|---|
-| Photos | JPG, PNG ou WebP | 2000 px de large environ. Inutile de compresser : le site optimise les images automatiquement. |
-| Vidéos | MP4 | 50 Mo max conseillé, 1080p max |
+Le Studio contrôle ces consignes pendant la saisie : **rouge = bloquant** (Publish impossible), **orange = conseil** (on peut publier).
+
+### Photos
+
+| Consigne | Contrôle |
+|---|---|
+| JPG, PNG ou WebP | Les autres formats sont refusés à l'import |
+| 2000 px de large idéalement | 🟠 si moins de 1200 px (photo floue) |
+| Description de la photo (texte alternatif) en français | 🔴 si vide · 🟠 au-delà de 125 caractères |
+| Inutile de compresser | Le site redimensionne et optimise tout seul |
+
+- **iPhone** : les photos HEIC sont refusées. Partagez-les en JPG, ou réglez *Réglages › Appareil photo › Formats › Le plus compatible*.
+- **Point focal** : sur une photo importée, cliquez sur l'icône de recadrage pour choisir la zone qui reste toujours visible (un visage, par exemple).
+
+### Vidéos
+
+| Consigne | Contrôle |
+|---|---|
+| MP4 de préférence (MOV, WebM acceptés) | Les autres formats sont refusés à l'import |
+| 50 Mo maximum conseillé | 🟠 entre 50 et 100 Mo |
+| 100 Mo maximum | 🔴 au-delà |
+| 1080p maximum, 15 à 60 secondes idéalement | Conseil |
+| Image de couverture | 🔴 si absente |
+| Lien vidéo : lien direct vers un fichier `.mp4`, `.mov` ou `.webm` | 🔴 si lien Instagram, TikTok, YouTube, Facebook ou Vimeo |
+
+Pour réduire une vidéo trop lourde sur Mac : ouvrez-la avec QuickTime, puis *Fichier › Exporter en › 1080p*. Raccourcir la vidéo réduit aussi son poids.
+
+### Textes
+
+| Texte | Longueur conseillée (🟠 au-delà) |
+|---|---|
+| Titre du bandeau d'accueil | 40 caractères |
+| Texte d'introduction de l'accueil | 240 caractères |
+| Titre d'une section | 40 à 50 caractères |
+| Description courte d'un trip | 220 caractères |
+| Texte du hero d'un trip | 300 caractères |
+| Badge d'un trip (ex. « Complet ») | 22 caractères |
+| Citation d'un témoignage | 400 caractères |
+| Titre d'une photo de galerie | 60 caractères |
+| Titre / description Google (SEO) | 60 / 160 caractères |
+
+Le français est obligatoire ; l'anglais est fortement conseillé (sinon la version anglaise du site affiche le texte français).
 
 ## 7. Les boutons et liens
 

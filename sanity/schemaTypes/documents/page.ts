@@ -30,9 +30,13 @@ export default defineType({
       name: "blocks",
       title: "Sections de la page",
       description:
-        "Clique sur une section pour modifier ses textes et photos. Sur l'accueil, l'ordre des sections est fixe : inutile de les déplacer.",
+        "Clique sur une section pour modifier ses textes et photos. Les sections sont fixes (pas d'ajout, de suppression ni de déplacement) pour ne pas casser la mise en page.",
       type: "array",
       group: "content",
+      options: {
+        sortable: false,
+        disableActions: ["add", "addBefore", "addAfter", "duplicate", "copy", "remove"],
+      },
       of: [
         { type: "heroBlock" },
         { type: "introBlock" },
