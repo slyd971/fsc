@@ -1,4 +1,5 @@
 "use client";
+import { splitWords } from "@/lib/helpers";
 
 import Link from "next/link";
 import { motion, useReducedMotion } from "framer-motion";
@@ -38,7 +39,7 @@ const heroChorusByLocale = {
 } as const;
 
 function getHeroTitleLines(title: string) {
-  const words = title.trim().split(/\s+/).filter(Boolean);
+  const words = splitWords(title);
 
   if (words.length <= 1) {
     return [title];

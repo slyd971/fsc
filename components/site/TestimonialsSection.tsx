@@ -1,4 +1,5 @@
 "use client";
+import { splitWords } from "@/lib/helpers";
 
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
@@ -8,7 +9,7 @@ import type { Locale } from "@/lib/i18n";
 import { getUiCopy } from "@/lib/ui-copy";
 
 function getSectionTitleLines(title: string) {
-  const words = title.trim().split(/\s+/).filter(Boolean);
+  const words = splitWords(title);
 
   if (words.length <= 1) {
     return [title];
