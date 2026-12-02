@@ -14,7 +14,7 @@ export default async function GalleryPage() {
     eyebrow: copy.kicker,
     title: "Des moments qui restent.",
     description:
-      "Une archive visuelle des moments de road, de la chaleur du crew et de l'énergie des destinations, pensée avec le rythme et l'atmosphère que la marque mérite.",
+      "Toutes les photos de nos trips, classées par ville.",
   };
 
   return (

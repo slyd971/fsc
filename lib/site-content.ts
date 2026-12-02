@@ -267,25 +267,12 @@ function fallbackHome(locale: Locale): HomePageContent {
         ...siteDataEnSeed.about,
         paragraphs: [...siteDataEnSeed.about.paragraphs],
         mediaNote:
-          "Carnival logistics, warmth, music, community and road energy held together as one atmosphere.",
+          "Planning, music and good vibes, from departure to return.",
         sideKicker: "Not just a booking",
-        sideTitle: "A crew-first way to move.",
+        sideTitle: "We travel as a crew.",
         image: "/London/nhc1.jpg",
         imageAlt: "French Soca Crew group moment",
-        highlights: [
-          {
-            title: "Community",
-            description: "A travel crew shaped around connection, trust and shared recall.",
-          },
-          {
-            title: "Carnival experiences",
-            description: "Trips built around emotion, music and the movement of carnival culture.",
-          },
-          {
-            title: "Caribbean vibes",
-            description: "Soca, diaspora spirit and cultural immersion woven into every detail.",
-          },
-        ],
+        highlights: [...siteDataEnSeed.about.highlights],
       },
       video: {
         ...siteDataEnSeed.video,
@@ -337,9 +324,9 @@ function fallbackHome(locale: Locale): HomePageContent {
     about: {
       ...siteData.about,
       mediaNote:
-        "Logistique carnaval, chaleur, musique, communauté et énergie de road tenues ensemble dans une seule atmosphère.",
+        "Organisation, musique et bonne ambiance, du départ au retour.",
       sideKicker: "Pas juste une réservation",
-      sideTitle: "Une façon crew-first d'avancer.",
+      sideTitle: "On part en crew.",
       image: "/London/nhc1.jpg",
       imageAlt: "Moment de groupe French Soca Crew",
     },

@@ -17,7 +17,7 @@ export default async function TripsPageEn() {
     eyebrow: "Destinations",
     title: "Choose your road.",
     description:
-      "A premium overview of our current featured destinations, designed to scale as more roads, islands and event formats join the calendar.",
+      "Our upcoming trips. More destinations coming soon.",
   };
 
   return (

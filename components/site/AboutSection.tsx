@@ -5,8 +5,8 @@ import { siteDataEnSeed } from "@/data/site-en-seed";
 import type { Locale } from "@/lib/i18n";
 
 const imageNoteByLocale = {
-  fr: "Logistique carnaval, chaleur, musique, communauté et énergie de road tenues ensemble dans une seule atmosphère.",
-  en: "Carnival logistics, warmth, music, community and road energy held together as one atmosphere.",
+  fr: "Organisation, musique et bonne ambiance, du départ au retour.",
+  en: "Planning, music and good vibes, from departure to return.",
 } as const;
 
 const imageAltByLocale = {
@@ -17,11 +17,11 @@ const imageAltByLocale = {
 const sideNoteByLocale = {
   fr: {
     kicker: "Pas juste une réservation",
-    title: "Une façon crew-first d'avancer.",
+    title: "On part en crew.",
   },
   en: {
     kicker: "Not just a booking",
-    title: "A crew-first way to move.",
+    title: "We travel as a crew.",
   },
 } as const;
 
@@ -48,20 +48,7 @@ export function AboutSection({
         mediaNote: imageNoteByLocale.en,
         sideKicker: sideNoteByLocale.en.kicker,
         sideTitle: sideNoteByLocale.en.title,
-        highlights: [
-          {
-            title: "Community",
-            description: "A travel crew shaped around connection, trust and shared recall.",
-          },
-          {
-            title: "Carnival experiences",
-            description: "Trips built around emotion, music and the movement of carnival culture.",
-          },
-          {
-            title: "Caribbean vibes",
-            description: "Soca, diaspora spirit and cultural immersion woven into every detail.",
-          },
-        ],
+        highlights: [...siteDataEnSeed.about.highlights],
       }
     : {
         ...siteData.about,

@@ -49,7 +49,7 @@ const themePresets: Array<{
   {
     id: "default",
     label: "Signature Night",
-    blurb: "Warm noir, editorial gold, premium road energy",
+    blurb: "Dark background with gold accents",
     swatches: ["#050608", "#0b0c10", "#d6b98b"],
   },
   {

@@ -140,16 +140,16 @@ export const siteData = {
     ],
     highlights: [
       {
-        title: "Communauté",
-        description: "Un crew de voyage pensé autour du lien, de la confiance et des souvenirs partagés.",
+        title: "Le groupe",
+        description: "On part ensemble et on garde contact après le trip.",
       },
       {
-        title: "Expériences carnaval",
-        description: "Des trips construits autour de l’émotion, de la musique et du mouvement de la culture carnaval.",
+        title: "Le carnaval",
+        description: "Chaque trip est calé sur les dates et le programme du carnaval.",
       },
       {
-        title: "Vibes caribéennes",
-        description: "Soca, esprit diaspora et immersion culturelle tissés dans chaque détail.",
+        title: "La culture caribéenne",
+        description: "Soca, musique et diaspora : c'est ce qui nous rassemble.",
       },
     ] satisfies Highlight[],
   },
@@ -180,26 +180,26 @@ export const siteData = {
   ] satisfies DestinationPreview[],
 
   video: {
-    eyebrow: "Atmosphère du crew",
-    title: "Voir la vibe.",
+    eyebrow: "Vidéos",
+    title: "En images.",
     description:
-      "Arrivées sur la road, couleurs des costumes, souvenirs de fin de nuit et cette énergie partagée qui fait qu’un trip continue à vivre bien après le week-end.",
+      "",
     videos: [
       {
         title: "Arrivée à Rotterdam",
         poster: "/Rotterdam/fsc-rotterdam-road.jpg",
       },
       {
-        title: "Appel de la road à Londres",
+        title: "Notting Hill à Londres",
         poster: "/London/nhc2.jpg",
       },
       {
-        title: "Afterglow du crew",
+        title: "Le crew",
         poster: "/fsc-crew-1.jpg",
       },
     ] as VideoShowcaseItem[],
     cta: {
-      label: "Voir l'énergie",
+      label: "Plus sur Instagram",
       href: "https://www.instagram.com/frenchsocacrew/",
     },
   },

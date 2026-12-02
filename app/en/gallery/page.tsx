@@ -14,7 +14,7 @@ export default async function GalleryPageEn() {
     eyebrow: copy.kicker,
     title: "Moments that stay.",
     description:
-      "A visual archive of road moments, crew warmth and destination energy, curated with the rhythm and atmosphere the brand deserves.",
+      "All the photos from our trips, sorted by city.",
   };
 
   return (

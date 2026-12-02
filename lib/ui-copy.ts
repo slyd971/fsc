@@ -4,7 +4,7 @@ export const uiCopy = {
   fr: {
     navbar: {
       goHome: "Aller à l'accueil",
-      tagline: "Association de voyages culturels",
+      tagline: "Association de voyages carnaval",
       joinCrew: "Rejoindre le crew",
       openMenu: "Ouvrir le menu",
       closeMenu: "Fermer le menu",
@@ -25,41 +25,18 @@ export const uiCopy = {
       top: "Aller en haut",
       bottom: "Aller en bas",
     },
-    contactForm: {
-      kicker: "Demande de réservation",
-      reply: "Réponse du crew",
-      intro:
-        "Laisse-nous ta destination, ton timing et ton intention de réservation. Nous reviendrons vers toi avec l'étape la plus claire pour ta road.",
-      name: "Nom",
-      phone: "Téléphone / WhatsApp",
-      subject: "Sujet",
-      fullName: "Ton nom complet",
-      bestNumber: "Le meilleur numéro pour te joindre",
-      subjectPlaceholder: "Road, trip ou demande de réservation",
-      interestedIn: "Intéressé(e) par",
-      message: "Message",
-      messagePlaceholder:
-        "Dis-nous quelle road tu veux rejoindre, tes dates et tout ce qu'on doit savoir avant de te répondre.",
-      cta: "Demander ta place",
-      sentNote: "Ton message est prêt : envoie-le depuis la fenêtre WhatsApp / email qui vient de s'ouvrir.",
-      required: "Merci d'indiquer au moins ton nom et ton message.",
-    },
     video: {
-      titleLine1: "Voir la",
-      titleLine2: "vibe.",
-      featured: "Montage road",
-      activeDescription:
-        "Un aperçu en mouvement du rythme du crew : arrivées, chaleur de la ville, couleurs des costumes et cette traction qui donne envie de vivre la prochaine road sans attendre.",
-      playNext: "Lire le prochain reel de vibe",
-      reel: "Reel vibe",
+      titleLine1: "En",
+      titleLine2: "images.",
+      playNext: "Vidéo suivante",
     },
     destinationPreview: {
-      kicker: "Trips à la une",
+      kicker: "Nos trips",
       titleLine1: "Choisis ta",
       titleLine2: "road.",
       description:
-        "Chaque destination doit donner l'impression d'entrer dans une ambiance complète : la ville, le crew, la bande-son, la pression de la parade, l'appel de l'après-nuit et cette sensation que toute la road t'attend.",
-      cta: "Entrer dans cet univers",
+        "Chaque trip est organisé autour du carnaval : hébergement, programme du week-end et sorties avec le groupe.",
+      cta: "Voir tous les trips",
     },
     galleryPreview: {
       kicker: "Galerie",
@@ -68,15 +45,6 @@ export const uiCopy = {
       description:
         "Les photos de nos derniers carnavals.",
       cta: "Voir la galerie",
-      archive: "Archive vivante",
-      archiveText:
-        "Certaines images portent la ville. D'autres portent les personnes. D'autres encore capturent exactement cette sensation qui donne envie au crew d'y retourner.",
-      fragment: "Fragment du crew",
-      featured: "Frame à la une",
-      activeDescription:
-        "Une mémoire vivante de la road, portée par assez d'atmosphère pour rendre la destination désirable encore et encore.",
-      atmosphere: "Atmosphère",
-      atmosphereText: "Chaleur des villes. Appel de la nuit. Souvenirs partagés.",
     },
     testimonials: {
       kicker: "Témoignages",
@@ -84,14 +52,10 @@ export const uiCopy = {
       titleLine2: "avec nous.",
       description:
         "Ce qu'en disent celles et ceux qui ont déjà fait la road avec nous.",
-      voice: "Voix de la road",
     },
     contact: {
       kicker: "Contact",
       title: "Rejoins la prochaine road.",
-      descriptionSuffix:
-        "C'est ici qu'un trip devient un vrai move de crew, qu'une réservation devient un plan et que le prochain souvenir commence à prendre forme.",
-      directReply: "Réponse directe du crew",
       whatsapp: "Réserver sur WhatsApp",
       seeRoads: "Voir les roads",
       open: "Ouvrir",
@@ -101,7 +65,7 @@ export const uiCopy = {
       title: "Choisis ton pack.",
       reservation: "Réservation costume",
       description:
-        "Les costumes se réservent directement avec le crew. Pour sécuriser ta réservation, contacte-nous sur WhatsApp et nous te guiderons sur les disponibilités, les détails du pack et les prochaines étapes.",
+        "Les réservations se font directement avec le crew sur WhatsApp : on te donne les disponibilités, le détail des packs et la marche à suivre.",
       whatsapp: "Réserver sur WhatsApp",
       featured: "Le plus équilibré",
       option: "Option de pack",
@@ -111,7 +75,7 @@ export const uiCopy = {
     },
     destinationPage: {
       kicker: "Événements & offres",
-      title: "Flow du trip",
+      title: "Le programme",
     },
     tripsPage: {
       detailCta: "Voir le détail du trip",
@@ -127,7 +91,7 @@ export const uiCopy = {
   en: {
     navbar: {
       goHome: "Go to home",
-      tagline: "Cultural travel association",
+      tagline: "Carnival travel association",
       joinCrew: "Join the crew",
       openMenu: "Open menu",
       closeMenu: "Close menu",
@@ -148,41 +112,18 @@ export const uiCopy = {
       top: "Go to top",
       bottom: "Go to bottom",
     },
-    contactForm: {
-      kicker: "Booking request",
-      reply: "Crew reply",
-      intro:
-        "Leave your destination, timing and booking intent. We will come back with the clearest next step for your road.",
-      name: "Name",
-      phone: "Phone / WhatsApp",
-      subject: "Subject",
-      fullName: "Your full name",
-      bestNumber: "Best number to reach you",
-      subjectPlaceholder: "Road, trip or booking request",
-      interestedIn: "Interested in",
-      message: "Message",
-      messagePlaceholder:
-        "Tell us what road you want to join, your dates, and anything we should know before replying.",
-      cta: "Request your spot",
-      sentNote: "Your message is ready: send it from the WhatsApp / email window that just opened.",
-      required: "Please add at least your name and a message.",
-    },
     video: {
-      titleLine1: "See the",
-      titleLine2: "vibe.",
-      featured: "Road edit",
-      activeDescription:
-        "A moving glimpse of the crew rhythm: arrivals, city heat, costume colour and the pull that makes the next road feel urgent.",
-      playNext: "Play next vibe reel",
-      reel: "Vibe reel",
+      titleLine1: "On",
+      titleLine2: "camera.",
+      playNext: "Next video",
     },
     destinationPreview: {
-      kicker: "Featured trips",
+      kicker: "Our trips",
       titleLine1: "Choose your",
       titleLine2: "road.",
       description:
-        "Each destination should feel like stepping into a full mood: the city, the crew, the soundtrack, the parade pressure, the after-dark pull and the feeling that the whole road is waiting.",
-      cta: "Enter this world",
+        "Every trip is built around the carnival: accommodation, the weekend programme and nights out with the group.",
+      cta: "See all trips",
     },
     galleryPreview: {
       kicker: "Gallery",
@@ -191,15 +132,6 @@ export const uiCopy = {
       description:
         "Photos from our latest carnivals.",
       cta: "See the gallery",
-      archive: "Living archive",
-      archiveText:
-        "Some frames carry the city. Some carry the people. Some hold the exact feeling that makes a crew want to run it back.",
-      fragment: "Crew fragment",
-      featured: "Featured frame",
-      activeDescription:
-        "A living memory from the road, held with enough atmosphere to make the destination feel desirable all over again.",
-      atmosphere: "Atmosphere",
-      atmosphereText: "Warm cities. Night pull. Shared recall.",
     },
     testimonials: {
       kicker: "Testimonials",
@@ -207,14 +139,10 @@ export const uiCopy = {
       titleLine2: "with us.",
       description:
         "What people who've already done the road with us say.",
-      voice: "Road voice",
     },
     contact: {
       kicker: "Contact",
       title: "Join the next road.",
-      descriptionSuffix:
-        "This is where a trip turns into a crew move, a booking becomes a plan and the next memory starts taking shape.",
-      directReply: "Direct response from the crew",
       whatsapp: "Book on WhatsApp",
       seeRoads: "See the roads",
       open: "Open",
@@ -224,7 +152,7 @@ export const uiCopy = {
       title: "Choose your pack.",
       reservation: "Costume reservation",
       description:
-        "Costumes are reserved directly with the crew. To secure your booking, contact us on WhatsApp and we will guide you through availability, pack details and the next steps.",
+        "Bookings are made directly with the crew on WhatsApp: we give you availability, pack details and the next steps.",
       whatsapp: "Book now on WhatsApp",
       featured: "Most balanced",
       option: "Pack option",
@@ -234,7 +162,7 @@ export const uiCopy = {
     },
     destinationPage: {
       kicker: "Events & offers",
-      title: "Trip flow",
+      title: "The programme",
     },
     tripsPage: {
       detailCta: "View trip details",
