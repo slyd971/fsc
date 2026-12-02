@@ -625,7 +625,7 @@ export async function getHomePageContent(locale: Locale = defaultLocale): Promis
   const fallback = fallbackHome(locale);
   // Sections left empty in the Studio show the full collections (all trips,
   // latest photos, all testimonials), exactly like the dedicated pages.
-  const [page, trips, galleryItems, testimonials] = await Promise.all([
+  const [page, trips, galleryItems, testimonials, shell] = await Promise.all([
     safeFetch<CmsPage>(
       pageByIdQuery,
       { id: "page.home", locale },
@@ -634,7 +634,15 @@ export async function getHomePageContent(locale: Locale = defaultLocale): Promis
     getTrips(locale),
     getGalleryItems(locale),
     getTestimonials(locale),
+    getSiteShell(locale),
   ]);
+  // Contact channels come from "Réglages du site" so the contact section,
+  // its WhatsApp button and the form all follow what the client edits there.
+  const whatsappHref = shell.contact.methods.find((method) => method.href.includes("wa.me"))?.href;
+  fallback.contact.methods = shell.contact.methods as typeof fallback.contact.methods;
+  if (fallback.contact.primaryCta && whatsappHref) {
+    fallback.contact.primaryCta = { ...fallback.contact.primaryCta, href: whatsappHref };
+  }
   fallback.destinations.items = trips;
   fallback.gallery.items = galleryItems;
   fallback.testimonials.items = testimonials;
