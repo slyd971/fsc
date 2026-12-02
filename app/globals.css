@@ -301,19 +301,31 @@ canvas {
   isolation: isolate;
 }
 
+/* Titles use the site's sans (bold, uppercase); the serif display font is kept for
+   hero titles and the brand name (.brand-font). */
 .display-font {
-  font-family: var(--display-font);
-  letter-spacing: 0.008em;
+  font-family: var(--body-font);
+  font-weight: 800;
+  letter-spacing: -0.01em;
   text-wrap: balance;
 }
 
 .section-title {
-  font-family: var(--display-font);
+  font-family: var(--body-font);
+  font-weight: 800;
   font-size: clamp(1.9rem, 4.8vw, 4rem);
   line-height: 0.94;
-  letter-spacing: 0.008em;
+  letter-spacing: -0.015em;
   text-transform: uppercase;
   text-wrap: balance;
+}
+
+.display-font.brand-font,
+.section-title.brand-font,
+.brand-font {
+  font-family: var(--display-font);
+  font-weight: 400;
+  letter-spacing: 0.008em;
 }
 
 .editorial-kicker {
@@ -929,4 +941,31 @@ select:focus-visible {
 
 .no-scrollbar::-webkit-scrollbar {
   display: none;
+}
+
+/* Inverted section (light background, dark text), built from each theme's CTA colors.
+   The outer element captures the theme values; the inner scope remaps the variables
+   every component already uses, so text, borders, kicker and buttons follow. */
+.section-inverse {
+  --inv-bg: var(--cta-bg);
+  --inv-fg: var(--cta-text);
+  --inv-dark: var(--background);
+  --inv-accent: color-mix(in srgb, var(--accent-deep) 72%, var(--cta-text));
+  background: var(--inv-bg);
+  color: var(--inv-fg);
+}
+
+.section-inverse-scope {
+  --foreground: var(--inv-fg);
+  --foreground-strong: var(--inv-fg);
+  --muted: color-mix(in srgb, var(--inv-fg) 80%, transparent);
+  --muted-soft: color-mix(in srgb, var(--inv-fg) 62%, transparent);
+  --line: color-mix(in srgb, var(--inv-fg) 18%, transparent);
+  --line-strong: color-mix(in srgb, var(--inv-fg) 30%, transparent);
+  --panel-strong: color-mix(in srgb, var(--inv-fg) 8%, transparent);
+  --accent: var(--inv-accent);
+  --cta-bg: var(--inv-dark);
+  --cta-bg-hover: var(--inv-dark);
+  --cta-text: var(--inv-bg);
+  --focus-ring: var(--inv-accent);
 }

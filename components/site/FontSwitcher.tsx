@@ -121,7 +121,7 @@ export function FontSwitcher() {
             </div>
             {open ? (
               <div>
-                <div className="display-font text-[0.82rem] uppercase leading-none text-white/84 sm:text-[0.9rem]">
+                <div className="display-font brand-font text-[0.82rem] uppercase leading-none text-white/84 sm:text-[0.9rem]">
                   {themePresets.find((option) => option.id === themePreset)?.label}
                 </div>
                 <div className="mt-0.5 text-[9px] uppercase tracking-[0.16em] text-white/34 sm:mt-1 sm:text-[10px] sm:tracking-[0.18em]">
@@ -158,7 +158,7 @@ export function FontSwitcher() {
                   >
                     <div className="flex items-start justify-between gap-3">
                       <div>
-                        <div className="display-font text-[0.88rem] uppercase leading-none text-white sm:text-[0.95rem]">
+                        <div className="display-font brand-font text-[0.88rem] uppercase leading-none text-white sm:text-[0.95rem]">
                           {option.label}
                         </div>
                         <div className="mt-0.5 text-[10px] leading-4 text-white/52 sm:mt-1 sm:text-[11px] sm:leading-4.5">
@@ -197,7 +197,7 @@ export function FontSwitcher() {
                         : "border-white/8 bg-white/[0.03] hover:bg-white/[0.06]"
                     }`}
                   >
-                    <div className="display-font text-[0.95rem] uppercase leading-none text-white sm:text-base">
+                    <div className="display-font brand-font text-[0.95rem] uppercase leading-none text-white sm:text-base">
                       {option.label}
                     </div>
                     <div className="mt-0.5 text-[10px] leading-4 text-white/52 sm:mt-1 sm:text-[11px] sm:leading-4.5">
