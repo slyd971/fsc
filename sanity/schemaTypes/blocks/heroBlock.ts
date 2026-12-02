@@ -21,7 +21,8 @@ export default defineType({
     defineField({ name: "eyebrow", title: "Sur-titre", description: "Courte accroche affichée au-dessus du titre.", type: "localizedString", fieldset: "content", validation: (Rule) => Rule.custom(maxChars(90)).warning() }),
     defineField({ name: "title", title: "Titre principal", type: "localizedString", fieldset: "content", validation: (Rule) => Rule.custom(maxChars(40)).warning() }),
     defineField({ name: "body", title: "Texte d'introduction", type: "localizedText", fieldset: "content", validation: (Rule) => Rule.custom(maxChars(240)).warning() }),
-    defineField({ name: "backgroundWord", title: "Mot décoratif en fond", description: "Un seul mot, en grand et en transparence (ex. ROAD).", type: "localizedString", fieldset: "content" }),
+    // No longer displayed on the hero: hidden so nobody edits a field without effect.
+    defineField({ name: "backgroundWord", title: "Mot décoratif en fond", type: "localizedString", fieldset: "content", hidden: true }),
     defineField({ name: "media", title: "Photo de fond", type: "mediaItem", fieldset: "media" }),
     defineField({ name: "primaryCta", title: "Bouton principal", type: "cta", fieldset: "content" }),
     defineField({ name: "secondaryCta", title: "Bouton secondaire", type: "cta", fieldset: "content" }),
