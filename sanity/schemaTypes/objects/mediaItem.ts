@@ -1,4 +1,5 @@
 import { defineField, defineType } from "sanity";
+import { IMAGE_ACCEPT, IMAGE_GUIDE, imageQuality, maxChars } from "@/sanity/lib/mediaRules";
 import { hideForContributors } from "@/sanity/lib/editorial";
 
 export default defineType({
@@ -18,7 +19,7 @@ export default defineType({
     },
     prepare({ title, subtitle, media }) {
       return {
-        title: title || "Visuel de galerie",
+        title: title || "Visuel",
         subtitle: subtitle || "Ajoute une image et un texte alternatif",
         media,
       };
@@ -28,14 +29,15 @@ export default defineType({
   fields: [
     defineField({
       name: "image",
-      title: "Photo a importer",
-      description:
-        "Glisse une image ici ou clique pour importer la photo. Formats conseilles: JPG, PNG, WebP. Poids recommande: 3 Mo max. Largeur recommandee: 2000 px minimum.",
+      title: "Photo à importer",
+      description: `Glisse une photo ici ou clique pour l'importer. ${IMAGE_GUIDE} Utilise « Point focal » pour choisir la zone qui reste visible quand la photo est recadrée.`,
       type: "image",
       options: {
         hotspot: true,
+        accept: IMAGE_ACCEPT,
       },
-      validation: (Rule) =>
+      validation: (Rule) => [
+        Rule.custom(imageQuality()).warning(),
         Rule.custom((value, context) => {
           const parent = context.parent as { imageUrl?: string } | undefined;
 
@@ -44,16 +46,20 @@ export default defineType({
             return true;
           }
 
-          return "Ajoute une photo ou une URL image externe.";
+          return "Ajoute une photo.";
         }),
+      ],
     }),
 
     defineField({
       name: "alt",
       title: "Texte alternatif",
-      description: "Decris simplement ce que montre la photo. Renseigne FR et EN.",
+      description: "Décris en une phrase ce que montre la photo (ex. « Le crew en costume sur la road de Londres »). Lu par les malvoyants et par Google.",
       type: "localizedString",
-      validation: (Rule) => Rule.required().error("Ajoute un texte alternatif."),
+      validation: (Rule) => [
+        Rule.custom((value?: { fr?: string }) => (value?.fr?.trim() ? true : "Ajoute une description de la photo en français.")),
+        Rule.custom(maxChars(125)).warning(),
+      ],
     }),
 
     defineField({

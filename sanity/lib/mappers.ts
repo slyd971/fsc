@@ -192,11 +192,32 @@ export function mapSiteSettings(settings: CmsSiteSettings | null, locale: Locale
       ? {
           metadata: siteDataEnSeed.metadata,
           brand: siteDataEnSeed.brand,
+          navigation: siteDataEnSeed.navigation.items,
+          contactMethods: siteDataEnSeed.contact.methods,
         }
       : {
           metadata: siteData.metadata,
           brand: siteData.brand,
+          navigation: siteData.navigation.items,
+          contactMethods: siteData.contact.methods,
         };
+
+  const navigationItems = (settings.navigation ?? [])
+    .map((item) => ({
+      label: localize(item.label, locale),
+      href: item.href ?? "/",
+    }))
+    .filter((item) => item.label);
+
+  const contactMethods = (settings.contactMethods ?? [])
+    .filter((method) => method.href)
+    .map((method) => ({
+      label: localize(method.label, locale),
+      value: localize(method.value, locale),
+      detail: localize(method.detail, locale),
+      href: method.href as string,
+      icon: method.icon ?? "mail",
+    }));
 
   return {
     metadata: {
@@ -208,22 +229,13 @@ export function mapSiteSettings(settings: CmsSiteSettings | null, locale: Locale
       tagline: localize(settings.brandTagline, locale, fallbackShell.brand.tagline),
       mark: settings.brandMark ?? fallbackShell.brand.mark,
     },
+    // Empty lists in the Studio keep the default menu / contacts instead of
+    // leaving the site without navigation or contact channels.
     navigation: {
-      items: (settings.navigation ?? [])
-        .map((item) => ({
-          label: localize(item.label, locale),
-          href: item.href ?? "/",
-        }))
-        .filter((item) => item.label),
+      items: navigationItems.length ? navigationItems : fallbackShell.navigation.map((item) => ({ ...item })),
     },
     contact: {
-      methods: (settings.contactMethods ?? []).map((method) => ({
-        label: localize(method.label, locale),
-        value: localize(method.value, locale),
-        detail: localize(method.detail, locale),
-        href: method.href ?? "#",
-        icon: method.icon ?? "mail",
-      })),
+      methods: contactMethods.length ? contactMethods : [...fallbackShell.contactMethods],
     },
   };
 }

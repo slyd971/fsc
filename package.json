@@ -9,7 +9,9 @@
     "import:gallery": "sanity exec scripts/import-gallery-drop.ts --with-user-token",
     "sync:gallery": "npm run sync:gallery-folders && npm run sync:gallery-assets",
     "sync:gallery-folders": "sanity exec scripts/sync-gallery-folders.ts --with-user-token",
-    "sync:gallery-assets": "sanity exec scripts/sync-gallery-assets.ts --with-user-token"
+    "sync:gallery-assets": "sanity exec scripts/sync-gallery-assets.ts --with-user-token",
+    "seed:sanity": "sanity exec scripts/seed-sanity.ts --with-user-token --",
+    "repair:sanity": "sanity exec scripts/repair-sanity.ts --with-user-token --"
   },
   "dependencies": {
     "@sanity/image-url": "^1.2.0",

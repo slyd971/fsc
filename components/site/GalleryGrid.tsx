@@ -1,4 +1,5 @@
 "use client";
+import { SiteImage } from "@/components/site/SiteImage";
 
 import { useMemo, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
@@ -59,9 +60,10 @@ export function GalleryGrid({ items }: GalleryGridProps) {
               onClick={() => setActiveItem(item)}
               className="theme-border group w-full overflow-hidden rounded-[1.7rem] border text-left"
             >
-              <img
+              <SiteImage
                 src={item.image}
                 alt={item.alt}
+                sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
                 className={`w-full object-cover transition duration-700 group-hover:scale-[1.03] ${
                   item.size === "portrait"
                     ? "h-[480px]"
@@ -103,7 +105,7 @@ export function GalleryGrid({ items }: GalleryGridProps) {
               transition={{ duration: 0.28 }}
               className="theme-border theme-modal-surface w-full max-w-5xl overflow-hidden rounded-[2rem] border"
             >
-              <img src={activeItem.image} alt={activeItem.alt} className="max-h-[72vh] w-full object-cover" />
+              <SiteImage src={activeItem.image} alt={activeItem.alt} className="max-h-[72vh] w-full object-cover" />
               <div className="p-5 md:p-6">
                 <div className="text-[10px] uppercase tracking-[0.28em] text-[var(--accent)]">
                   {activeItem.tag?.title ?? "Sans tag"}

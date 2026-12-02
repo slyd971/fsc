@@ -1,3 +1,4 @@
+import { SiteImage } from "@/components/site/SiteImage";
 import { Reveal } from "@/components/site/Reveal";
 import { siteData } from "@/data/site";
 import { siteDataEnSeed } from "@/data/site-en-seed";
@@ -87,7 +88,7 @@ export function AboutSection({
           <Reveal>
             <div className="relative">
               <div className="theme-border theme-panel-dark overflow-hidden rounded-[2.2rem] border">
-                <img
+                <SiteImage
                   src={about.image ?? "/London/nhc1.jpg"}
                   alt={about.imageAlt ?? imageAltByLocale[locale]}
                   className="h-[28rem] w-full object-cover sm:h-[36rem] lg:h-[48rem]"

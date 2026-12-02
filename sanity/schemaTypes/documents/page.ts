@@ -6,6 +6,15 @@ export default defineType({
   title: "Page",
   type: "document",
   groups: documentGroups,
+  preview: {
+    select: { title: "title.fr", id: "_id" },
+    prepare: ({ title, id }) => ({
+      title: title || "Page",
+      subtitle: { "page.home": "Accueil", "page.trips": "/trips", "page.gallery": "/gallery" }[
+        String(id).replace(/^drafts\./, "")
+      ],
+    }),
+  },
   fields: [
     defineField({ name: "title", title: "Titre de la page", type: "localizedString", group: "content" }),
     defineField({
@@ -19,10 +28,15 @@ export default defineType({
     defineField({ name: "seo", title: "SEO", type: "seo", group: "seo" }),
     defineField({
       name: "blocks",
-      title: "Blocs de page",
-      description: "Ajoute et réorganise les sections visibles de la page.",
+      title: "Sections de la page",
+      description:
+        "Clique sur une section pour modifier ses textes et photos. Les sections sont fixes (pas d'ajout, de suppression ni de déplacement) pour ne pas casser la mise en page.",
       type: "array",
       group: "content",
+      options: {
+        sortable: false,
+        disableActions: ["add", "addBefore", "addAfter", "duplicate", "copy", "remove"],
+      },
       of: [
         { type: "heroBlock" },
         { type: "introBlock" },

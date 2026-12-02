@@ -9,6 +9,8 @@ export const client = hasSanityEnv
       apiVersion,
       useCdn: false,
       token: readToken || undefined,
+      // Invisible edit markers, only added in draft preview (click-to-edit in the Studio).
+      stega: { studioUrl: "/studio" },
     })
   : null
 

@@ -1,4 +1,5 @@
 "use client";
+import { SiteImage } from "@/components/site/SiteImage";
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
@@ -9,6 +10,7 @@ import { siteData } from "@/data/site";
 import { siteDataEnSeed } from "@/data/site-en-seed";
 import type { Locale } from "@/lib/i18n";
 import { getUiCopy } from "@/lib/ui-copy";
+import type { VideoShowcaseItem } from "@/data/site";
 
 function getSectionTitleLines(title: string) {
   const words = title.trim().split(/\s+/).filter(Boolean);
@@ -25,7 +27,16 @@ export function VideoSection({
   content,
 }: {
   locale?: Locale;
-  content?: typeof siteData.video;
+  content?: {
+    eyebrow: string;
+    title: string;
+    description: string;
+    videos: VideoShowcaseItem[];
+    cta: {
+      label: string;
+      href: string;
+    };
+  };
 }) {
   const video = content ?? (locale === "en" ? siteDataEnSeed.video : siteData.video);
   const copy = getUiCopy(locale).video;
@@ -40,7 +51,7 @@ export function VideoSection({
     return () => window.clearInterval(interval);
   }, [video.videos.length]);
 
-  const activeVideo = video.videos[activeIndex];
+  const activeVideo: VideoShowcaseItem = video.videos[activeIndex] ?? video.videos[0];
 
   return (
     <section className="theme-border press-section section-video relative overflow-hidden border-t px-4 py-14 sm:px-8 sm:py-20 lg:px-12 lg:py-28">
@@ -108,7 +119,7 @@ export function VideoSection({
                         preload="metadata"
                       />
                     ) : (
-                      <img
+                      <SiteImage
                         src={activeVideo.poster}
                         alt={activeVideo.title}
                         className="h-full w-full object-cover"
@@ -162,9 +173,10 @@ export function VideoSection({
                     }`}
                   >
                     <div className="relative overflow-hidden rounded-[1.5rem]">
-                      <img
+                      <SiteImage
                         src={item.poster}
                         alt={item.title}
+                        sizes="(min-width: 1024px) 20vw, 45vw"
                         className="h-32 w-full object-cover transition duration-700 group-hover:scale-[1.04] sm:h-40 lg:h-48"
                       />
                       <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(0,0,0,0.06),rgba(0,0,0,0.76))]" />

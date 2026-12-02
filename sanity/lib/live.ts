@@ -10,7 +10,8 @@ const live = client
   ? defineLive({
       client,
       serverToken: readToken || false,
-      browserToken: false,
+      // Only sent to the browser while draft preview is on, to stream draft edits.
+      browserToken: readToken || false,
     })
   : null;
 

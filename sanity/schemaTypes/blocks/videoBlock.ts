@@ -1,16 +1,26 @@
 import { defineField, defineType } from "sanity";
+import { maxChars } from "@/sanity/lib/mediaRules";
 import { objectFieldsets } from "@/sanity/lib/editorial";
 
 export default defineType({
   name: "videoBlock",
-  title: "Video block",
+  title: 'Bloc vidéos',
+  description: 'Vidéos du crew : importe un fichier MP4 ou colle un lien direct vers une vidéo.',
   type: "object",
   fieldsets: objectFieldsets,
+  preview: {
+    select: { title: "title.fr", media: "items.0.image" },
+    prepare: ({ title, media }) => ({
+      title: 'Bloc vidéos',
+      subtitle: title || "Sans titre",
+      media,
+    }),
+  },
   fields: [
-    defineField({ name: "eyebrow", type: "localizedString", fieldset: "content" }),
-    defineField({ name: "title", type: "localizedString", fieldset: "content" }),
-    defineField({ name: "body", type: "localizedText", fieldset: "content" }),
-    defineField({ name: "items", type: "array", of: [{ type: "videoMediaItem" }], fieldset: "media" }),
-    defineField({ name: "cta", type: "cta", fieldset: "content" }),
+    defineField({ name: "eyebrow", title: "Sur-titre", type: "localizedString", fieldset: "content" }),
+    defineField({ name: "title", title: "Titre", type: "localizedString", fieldset: "content", validation: (Rule) => Rule.custom(maxChars(40)).warning() }),
+    defineField({ name: "body", title: "Texte", type: "localizedText", fieldset: "content" }),
+    defineField({ name: "items", title: "Vidéos", description: "La première vidéo est mise en avant. Glisse-dépose pour changer l'ordre.", type: "array", of: [{ type: "videoMediaItem" }], fieldset: "media" }),
+    defineField({ name: "cta", title: "Bouton", type: "cta", fieldset: "content" }),
   ],
 });

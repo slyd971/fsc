@@ -9,6 +9,7 @@ import {
 } from "@/data/site";
 import { siteDataEnSeed, destinationPagesEnSeed } from "@/data/site-en-seed";
 import { defaultLocale, type Locale } from "@/lib/i18n";
+import { stegaClean } from "next-sanity";
 import { client, getSanityFetchOptions } from "@/sanity/lib/client";
 import { urlFor } from "@/sanity/lib/image";
 import { sanityFetch } from "@/sanity/lib/live";
@@ -313,7 +314,7 @@ function fallbackHome(locale: Locale): HomePageContent {
         formInterests: [...siteDataEnSeed.contact.formInterests],
         eyebrow: "Final call",
         backgroundWord: "Join",
-        primaryCta: { label: "Book on WhatsApp", href: "https://wa.me/33612345678" },
+        primaryCta: { label: "Book on WhatsApp", href: "https://wa.me/33685741516" },
         secondaryCta: { label: "See the roads", href: "/trips" },
       },
       testimonials: {
@@ -528,6 +529,27 @@ function mapBlockTestimonials(
   return mapped?.length ? mapped : fallback;
 }
 
+// Values used for logic (links, icons, layout options, URLs) must stay exact:
+// draft preview adds invisible edit markers to strings, so strip them here.
+const TECHNICAL_KEYS = new Set(["href", "icon", "size", "variant", "current", "imageUrl", "videoUrl", "_type", "_id"]);
+
+function cleanTechnicalValues<T>(value: T): T {
+  if (Array.isArray(value)) {
+    return value.map(cleanTechnicalValues) as T;
+  }
+
+  if (value && typeof value === "object") {
+    return Object.fromEntries(
+      Object.entries(value).map(([key, entry]) => [
+        key,
+        TECHNICAL_KEYS.has(key) && typeof entry === "string" ? stegaClean(entry) : cleanTechnicalValues(entry),
+      ]),
+    ) as T;
+  }
+
+  return value;
+}
+
 async function safeFetch<T>(
   query: string,
   params: Record<string, unknown> = {},
@@ -545,11 +567,12 @@ async function safeFetch<T>(
         tags: ["sanity", ...tags],
       });
 
-      return data as T;
+      return cleanTechnicalValues(data as T);
     }
 
-    return await client.fetch<T>(query, params, getSanityFetchOptions(tags));
-  } catch {
+    return cleanTechnicalValues(await client.fetch<T>(query, params, getSanityFetchOptions(tags)));
+  } catch (error) {
+    console.error("[sanity] fetch failed, falling back to seed content", { tags, error });
     return null;
   }
 }
@@ -622,11 +645,29 @@ export async function getGalleryItems(locale: Locale = defaultLocale): Promise<G
 
 export async function getHomePageContent(locale: Locale = defaultLocale): Promise<HomePageContent> {
   const fallback = fallbackHome(locale);
-  const page = await safeFetch<CmsPage>(
-    pageByIdQuery,
-    { id: "page.home", locale },
-    ["page", "page:home", `page:home:${locale}`],
-  );
+  // Sections left empty in the Studio show the full collections (all trips,
+  // latest photos, all testimonials), exactly like the dedicated pages.
+  const [page, trips, galleryItems, testimonials, shell] = await Promise.all([
+    safeFetch<CmsPage>(
+      pageByIdQuery,
+      { id: "page.home", locale },
+      ["page", "page:home", `page:home:${locale}`],
+    ),
+    getTrips(locale),
+    getGalleryItems(locale),
+    getTestimonials(locale),
+    getSiteShell(locale),
+  ]);
+  // Contact channels come from "Réglages du site" so the contact section,
+  // its WhatsApp button and the form all follow what the client edits there.
+  const whatsappHref = shell.contact.methods.find((method) => method.href.includes("wa.me"))?.href;
+  fallback.contact.methods = shell.contact.methods as typeof fallback.contact.methods;
+  if (fallback.contact.primaryCta && whatsappHref) {
+    fallback.contact.primaryCta = { ...fallback.contact.primaryCta, href: whatsappHref };
+  }
+  fallback.destinations.items = trips;
+  fallback.gallery.items = galleryItems;
+  fallback.testimonials.items = testimonials;
 
   if (!page?.blocks?.length) {
     return fallback;

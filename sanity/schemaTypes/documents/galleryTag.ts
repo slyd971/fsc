@@ -1,5 +1,5 @@
 import { defineField, defineType } from "sanity";
-import { documentGroups, readOnlyForContributors } from "@/sanity/lib/editorial";
+import { documentGroups } from "@/sanity/lib/editorial";
 
 export default defineType({
   name: "galleryTag",
@@ -29,11 +29,10 @@ export default defineType({
     }),
     defineField({
       name: "slug",
-      title: "Slug technique",
-      description: "Utilisé pour organiser les sous-dossiers de galerie. Réservé aux admins.",
+      title: "Identifiant du filtre",
+      description: "Clique sur « Generate ». Sert de filtre dans la galerie du site.",
       type: "localizedSlug",
       group: "settings",
-      readOnly: readOnlyForContributors,
     }),
     defineField({
       name: "description",

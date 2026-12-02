@@ -10,6 +10,7 @@ import {
   Sunrise,
 } from "lucide-react";
 import { siteData } from "@/data/site";
+import { optimizedImageUrl } from "@/lib/image";
 import { siteDataEnSeed } from "@/data/site-en-seed";
 import type { Locale } from "@/lib/i18n";
 import { withLocalePath } from "@/lib/i18n";
@@ -71,7 +72,7 @@ export function HeroSection({
       <div
         className="hero-image-drift absolute inset-0"
         style={{
-          backgroundImage: `url(${hero.image})`,
+          backgroundImage: `url(${optimizedImageUrl(hero.image)})`,
           backgroundSize: "cover",
           backgroundPosition: "center",
         }}

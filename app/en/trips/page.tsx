@@ -1,3 +1,4 @@
+import { SiteImage } from "@/components/site/SiteImage";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { Reveal } from "@/components/site/Reveal";
@@ -47,7 +48,7 @@ export default async function TripsPageEn() {
           {destinations.map((destination, index) => (
             <Reveal key={destination.slug} delay={0.08 * index}>
               <article className="theme-border theme-panel-soft relative z-10 overflow-hidden rounded-[2rem] border">
-                <img
+                <SiteImage
                   src={destination.image}
                   alt={destination.imageAlt}
                   className="h-[360px] w-full object-cover"
@@ -63,7 +64,7 @@ export default async function TripsPageEn() {
                     {destination.description}
                   </p>
                   <Link
-                    href={withLocalePath(`/${destination.slug}`, "en")}
+                    href={withLocalePath(`/trips/${destination.slug}`, "en")}
                     className="theme-cta-solid mt-6 inline-flex items-center gap-2 rounded-full px-5 py-3 text-[11px] font-semibold uppercase tracking-[0.22em] transition"
                   >
                     {copy.detailCta}

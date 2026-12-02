@@ -1,8 +1,9 @@
 import { defineField, defineType } from "sanity";
+import { IMAGE_ACCEPT, IMAGE_GUIDE, VIDEO_ACCEPT, VIDEO_GUIDE, directVideoUrl, imageQuality, videoHeavy, videoTooLarge } from "@/sanity/lib/mediaRules";
 
 export default defineType({
   name: "videoMediaItem",
-  title: "Video item",
+  title: "Vidéo",
   type: "object",
   options: {
     collapsible: false,
@@ -27,12 +28,16 @@ export default defineType({
     defineField({
       name: "image",
       title: "Image de couverture",
-      description:
-        "Image affichée avant lecture ou si aucune vidéo n'est fournie. Formats conseilles: JPG, PNG, WebP. Poids recommande: 3 Mo max. Largeur recommandee: 2000 px minimum.",
+      description: `Image affichée avant la lecture (et à la place de la vidéo si aucune n'est fournie). ${IMAGE_GUIDE}`,
       type: "image",
       options: {
         hotspot: true,
+        accept: IMAGE_ACCEPT,
       },
+      validation: (Rule) => [
+        Rule.required().error("Ajoute une image de couverture."),
+        Rule.custom(imageQuality()).warning(),
+      ],
     }),
     defineField({
       name: "alt",
@@ -50,19 +55,20 @@ export default defineType({
     defineField({
       name: "videoFile",
       title: "Fichier vidéo",
-      description:
-        "Importe ici un fichier MP4, MOV ou WebM. Format recommande: MP4. Poids recommande: 50 Mo max, 100 Mo grand maximum. Resolution conseillee: 1080p maximum.",
+      description: `Importe la vidéo ici. ${VIDEO_GUIDE}`,
       type: "file",
       options: {
-        accept: "video/mp4,video/quicktime,video/webm",
+        accept: VIDEO_ACCEPT,
       },
+      validation: (Rule) => [Rule.custom(videoTooLarge), Rule.custom(videoHeavy).warning()],
     }),
     defineField({
       name: "videoUrl",
       title: "URL vidéo externe",
       description:
-        "Optionnel. Colle ici un lien direct vers un fichier video (.mp4, .mov, .webm) si tu n'importes pas de fichier. Les pages Instagram, TikTok et YouTube ne sont pas des fichiers directs.",
+        "Seulement si la vidéo est déjà hébergée ailleurs : lien direct vers le fichier (.mp4, .mov, .webm). Les liens Instagram, TikTok ou YouTube ne fonctionnent pas : importe plutôt le fichier ci-dessus.",
       type: "url",
+      validation: (Rule) => Rule.custom(directVideoUrl),
     }),
   ],
 });
