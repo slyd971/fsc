@@ -32,7 +32,7 @@ export function PricingComparison({
         </Reveal>
 
         <Reveal delay={0.04}>
-          <div className="editorial-panel mt-8 flex flex-col gap-5 border-[var(--accent)]/25 bg-[linear-gradient(180deg,var(--accent-soft),rgba(255,255,255,0.03))] p-6 md:flex-row md:items-end md:justify-between md:p-7">
+          <div className="theme-border mt-8 flex flex-col gap-5 border-y py-6 md:flex-row md:items-end md:justify-between">
             <div className="max-w-2xl">
               <div className="text-[10px] uppercase tracking-[0.28em] text-[var(--accent)]">
                 {copy.reservation}

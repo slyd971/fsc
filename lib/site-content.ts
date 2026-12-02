@@ -145,6 +145,7 @@ type CmsPageBlock = {
       asset?: { _ref: string; _type: "reference" };
     };
     videoUrl?: string;
+    format?: string;
     videoFile?: {
       asset?: {
         url?: string;
@@ -518,7 +519,7 @@ function mapBlockTestimonials(
 
 // Values used for logic (links, icons, layout options, URLs) must stay exact:
 // draft preview adds invisible edit markers to strings, so strip them here.
-const TECHNICAL_KEYS = new Set(["href", "icon", "size", "variant", "current", "imageUrl", "videoUrl", "_type", "_id"]);
+const TECHNICAL_KEYS = new Set(["href", "icon", "size", "variant", "current", "imageUrl", "videoUrl", "format", "_type", "_id"]);
 
 function cleanTechnicalValues<T>(value: T): T {
   if (Array.isArray(value)) {
@@ -776,6 +777,7 @@ export async function getHomePageContent(locale: Locale = defaultLocale): Promis
                   "/fsc-crew-1.jpg",
               ),
               src: resolveVideoUrl(item) ?? fallback.video.videos[index]?.src,
+              format: item.format === "horizontal" ? ("horizontal" as const) : ("vertical" as const),
             }))
           : fallback.video.videos,
     },

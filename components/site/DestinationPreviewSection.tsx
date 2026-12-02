@@ -69,62 +69,46 @@ export function DestinationPreviewSection({
           </div>
         </Reveal>
 
-        <div className="mt-10 grid gap-8 lg:mt-14">
+        <div className={`mt-10 grid gap-10 lg:mt-14 ${destinations.length > 1 ? "md:grid-cols-2 md:gap-8" : ""}`}>
           {destinations.map((destination, index) => (
             <Reveal key={destination.slug} delay={0.06 * index}>
-              <article className="theme-border theme-panel-dark group relative min-h-[34rem] overflow-hidden rounded-[2.4rem] border lg:min-h-[44rem]">
-                <SiteImage
-                  src={destination.image}
-                  alt={destination.imageAlt}
-                  className={`absolute inset-0 h-full w-full object-cover transition duration-700 group-hover:scale-[1.04] ${
-                    destination.slug === "rotterdam-carnival"
-                      ? "brightness-[0.92] contrast-[1.12] saturate-[1.08] sepia-[0.08]"
-                      : ""
+              <Link href={withLocalePath(`/trips/${destination.slug}`, locale)} className="group block">
+                <div
+                  className={`relative overflow-hidden rounded-[1.6rem] sm:rounded-[2rem] ${
+                    destinations.length > 1 ? "aspect-[4/5]" : "aspect-[4/5] sm:aspect-[16/9]"
                   }`}
-                />
-                <div className="theme-media-overlay-wide absolute inset-0" />
-                <div className="theme-media-overlay-deep absolute inset-0" />
-
-                <div className="relative z-10 flex min-h-[34rem] flex-col justify-between p-5 sm:p-7 lg:min-h-[44rem] lg:p-10">
-                  <div className="flex items-start justify-between gap-4">
-                    <div className="text-[10px] uppercase tracking-[0.34em] text-[var(--accent)] sm:text-[11px]">
+                >
+                  <SiteImage
+                    src={destination.image}
+                    alt={destination.imageAlt}
+                    sizes={destinations.length > 1 ? "(min-width: 768px) 50vw, 100vw" : "100vw"}
+                    className="absolute inset-0 h-full w-full object-cover transition duration-700 group-hover:scale-[1.03]"
+                  />
+                  {destination.badge ? (
+                    <div className="absolute left-4 top-4 rounded-full bg-black/55 px-3 py-1.5 text-[10px] font-semibold uppercase tracking-[0.24em] text-white backdrop-blur-md sm:left-5 sm:top-5">
                       {destination.badge}
                     </div>
-                    <div className="text-muted-soft hidden text-[11px] uppercase tracking-[0.34em] lg:block">
-                      0{index + 1}
-                    </div>
-                  </div>
+                  ) : null}
+                </div>
 
-                  <div className="grid gap-8 lg:grid-cols-[1.05fr_0.95fr] lg:items-end">
-                    <div className="min-w-0">
-                      <div className="text-muted-soft text-[11px] uppercase tracking-[0.3em]">
-                        {destination.city}
-                      </div>
-                      <h3 className="display-font theme-text-strong mt-4 max-w-[8ch] text-[clamp(2.5rem,7vw,5.6rem)] uppercase leading-[0.88]">
-                        {destination.title}
-                      </h3>
-                    </div>
-
-                    <div className="theme-border theme-surface-elevated justify-self-end rounded-[1.7rem] border p-5 backdrop-blur-md sm:p-6 lg:max-w-[24rem]">
-                      <div className="text-muted-soft text-[10px] uppercase tracking-[0.28em]">
-                        {destination.eyebrow}
-                      </div>
-                      <p className="text-muted mt-4 text-sm leading-7 md:text-base">
+                <div className="mt-5 grid gap-4 sm:mt-6 lg:grid-cols-[1fr_auto] lg:items-end">
+                  <div className="min-w-0">
+                    <div className="editorial-kicker">{destination.city}</div>
+                    <h3 className="section-title theme-text-strong mt-3 transition group-hover:text-[var(--accent)]">
+                      {destination.title}
+                    </h3>
+                    {destination.description ? (
+                      <p className="text-muted mt-3 max-w-2xl text-sm leading-6 sm:text-base sm:leading-7">
                         {destination.description}
                       </p>
-                      <div className="mt-6">
-                        <Link
-                          href={withLocalePath(`/trips/${destination.slug}`, locale)}
-                          className="button-editorial button-editorial-secondary premium-sheen"
-                        >
-                          {section.cta.label}
-                          <ArrowUpRight className="h-4 w-4" />
-                        </Link>
-                      </div>
-                    </div>
+                    ) : null}
                   </div>
+                  <span className="text-muted inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.24em] transition group-hover:text-[var(--accent)] sm:text-xs">
+                    {section.cta.label}
+                    <ArrowUpRight className="h-4 w-4" />
+                  </span>
                 </div>
-              </article>
+              </Link>
             </Reveal>
           ))}
         </div>

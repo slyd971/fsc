@@ -62,11 +62,10 @@ export function ContactSection({
 
       <div className="section-shell relative z-10">
         <Reveal>
-          <div className="theme-border theme-surface-elevated relative overflow-hidden rounded-[2.2rem] border px-4 py-5 sm:rounded-[2.8rem] sm:px-8 sm:py-8 lg:px-10 lg:py-10">
-            <div className="grid gap-8 lg:grid-cols-[0.9fr_1.1fr] lg:items-center lg:gap-12">
+          <div className="grid gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:items-end lg:gap-16">
               <div>
                 <div className="editorial-kicker">{eyebrow}</div>
-                <h2 className="display-font theme-text-strong mt-4 max-w-[8ch] text-[clamp(1.65rem,6.5vw,5rem)] uppercase leading-[0.9] sm:max-w-[9ch] sm:text-[clamp(1.8rem,7vw,5rem)] sm:leading-[0.88] lg:max-w-[7ch] lg:text-[clamp(2.2rem,4.2vw,4.1rem)]">
+                <h2 className="section-title theme-text-strong mt-4 max-w-[14ch]">
                   {contact.title}
                 </h2>
                 <p className="text-muted mt-4 max-w-xl text-sm leading-6 sm:mt-5 sm:text-base sm:leading-7 md:text-lg md:leading-8">
@@ -93,7 +92,7 @@ export function ContactSection({
                 </div>
               </div>
 
-              <div className="grid gap-3 sm:grid-cols-2">
+              <div className="theme-border border-t">
                 {contact.methods.map((method) => {
                   const Icon = iconMap[method.icon];
 
@@ -101,30 +100,20 @@ export function ContactSection({
                     <a
                       key={method.label}
                       href={method.href}
-                      className="theme-border theme-panel-dark group overflow-hidden rounded-[1.45rem] border p-3.5 transition hover:border-[var(--accent)]/28 hover:bg-white/[0.03] sm:rounded-[1.7rem] sm:p-4"
+                      className="theme-border group flex items-center gap-4 border-b py-4 transition sm:gap-5 sm:py-5"
                     >
-                      <div className="flex items-start justify-between gap-3">
-                        <div className="theme-border theme-panel-soft flex h-10 w-10 shrink-0 items-center justify-center rounded-full border text-[var(--accent)] sm:h-11 sm:w-11">
-                          <Icon className="h-4 w-4" />
+                      <Icon className="h-5 w-5 shrink-0 text-[var(--accent)]" />
+                      <div className="min-w-0 flex-1">
+                        <div className="text-muted-soft text-[10px] uppercase tracking-[0.24em]">{method.label}</div>
+                        <div className="theme-text-strong mt-1 truncate text-base transition group-hover:text-[var(--accent)] sm:text-lg">
+                          {method.value}
                         </div>
-                        <div className="text-muted-soft text-[8px] uppercase tracking-[0.18em] transition group-hover:text-[var(--accent)] sm:text-[9px] sm:tracking-[0.24em]">
-                          {copy.open}
-                        </div>
                       </div>
-                      <div className="text-muted-soft mt-4 text-[9px] uppercase tracking-[0.2em] sm:mt-5 sm:text-[10px] sm:tracking-[0.28em]">
-                        {method.label}
-                      </div>
-                      <div className="theme-text-strong mt-2 text-sm leading-5 sm:text-base sm:leading-6">
-                        {method.value}
-                      </div>
-                      <div className="text-muted-soft mt-1.5 text-[11px] leading-4 sm:mt-2 sm:text-sm sm:leading-5">
-                        {method.detail}
-                      </div>
+                      <ArrowUpRight className="text-muted-soft h-4 w-4 shrink-0 transition group-hover:text-[var(--accent)]" />
                     </a>
                   );
                 })}
               </div>
-            </div>
           </div>
         </Reveal>
       </div>

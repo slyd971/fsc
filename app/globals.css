@@ -922,3 +922,11 @@ select:focus-visible {
     animation: none !important;
   }
 }
+
+.no-scrollbar {
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}

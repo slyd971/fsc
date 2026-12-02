@@ -148,7 +148,7 @@ export function HeroSection({
         </motion.div>
 
         <div className="grid gap-6 pt-10 lg:grid-cols-[1.2fr_0.8fr] lg:items-end">
-          <div className="theme-border theme-panel-dark overflow-hidden rounded-full border px-4 py-3 backdrop-blur-sm">
+          <div className="theme-border overflow-hidden border-t py-3">
             <motion.div
               className="text-muted-soft flex min-w-max gap-8 whitespace-nowrap text-[10px] uppercase tracking-[0.32em] sm:text-[11px]"
               initial={reduceMotion ? undefined : { x: 0 }}
@@ -171,13 +171,13 @@ export function HeroSection({
               return (
                 <motion.div
                   key={stat.label}
-                  className="theme-border theme-surface-elevated rounded-[1rem] border px-3 py-3 backdrop-blur-md sm:rounded-[1.15rem] sm:px-3.5 sm:py-3.5"
+                  className="theme-border border-l pl-3 sm:pl-4"
                   initial={reduceMotion ? undefined : { opacity: 0, y: 16 }}
                   whileInView={reduceMotion ? undefined : { opacity: 1, y: 0 }}
                   viewport={{ once: true, amount: 0.6 }}
                   transition={{ duration: 0.55, delay: 0.12 + index * 0.06 }}
                 >
-                  <div className="theme-border theme-panel-dark mb-2.5 flex h-7 w-7 items-center justify-center rounded-full border text-[var(--accent)] sm:mb-3 sm:h-8 sm:w-8">
+                  <div className="mb-2 text-[var(--accent)]">
                     <Icon className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
                   </div>
                   <div className="theme-text-strong text-[1.45rem] font-black tracking-[-0.08em] sm:text-[1.65rem]">
