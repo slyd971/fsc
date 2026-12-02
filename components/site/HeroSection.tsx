@@ -66,7 +66,6 @@ export function HeroSection({
   const associationLabel =
     typeof hero.microLabel === "string" ? hero.microLabel.trim() : "";
   const heroTitleLines = getHeroTitleLines(hero.title);
-  const backgroundWord = hero.backgroundWord ?? "ROAD";
 
   return (
     <section className="hero-shell hero-luxury relative min-h-screen overflow-hidden bg-[var(--background)]">
@@ -115,9 +114,6 @@ export function HeroSection({
                   </span>
                 ))}
               </h1>
-              <div className="pointer-events-none absolute -right-[3vw] top-[12%] hidden text-[clamp(4.5rem,11vw,9rem)] font-black uppercase tracking-[-0.08em] text-white/[0.08] xl:block">
-                {backgroundWord}
-              </div>
             </motion.div>
           </div>
 
