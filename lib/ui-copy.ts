@@ -41,6 +41,8 @@ export const uiCopy = {
       messagePlaceholder:
         "Dis-nous quelle road tu veux rejoindre, tes dates et tout ce qu'on doit savoir avant de te répondre.",
       cta: "Demander ta place",
+      sentNote: "Ton message est prêt : envoie-le depuis la fenêtre WhatsApp / email qui vient de s'ouvrir.",
+      required: "Merci d'indiquer au moins ton nom et ton message.",
     },
     video: {
       titleLine1: "Voir la",
@@ -158,6 +160,8 @@ export const uiCopy = {
       messagePlaceholder:
         "Tell us what road you want to join, your dates, and anything we should know before replying.",
       cta: "Request your spot",
+      sentNote: "Your message is ready: send it from the WhatsApp / email window that just opened.",
+      required: "Please add at least your name and a message.",
     },
     video: {
       titleLine1: "See the",

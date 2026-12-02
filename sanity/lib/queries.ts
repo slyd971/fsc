@@ -35,7 +35,7 @@ export const siteSettingsQuery = groq`
 // TRIPS
 // --------------------
 export const tripsQuery = groq`
-  *[_type == "trip"] | order(orderRank asc, _createdAt desc){
+  *[_type == "trip"] | order(coalesce(orderRank, 9999) asc, _createdAt asc){
     _id,
     title,
     slug,

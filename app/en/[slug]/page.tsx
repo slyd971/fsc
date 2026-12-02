@@ -19,7 +19,7 @@ export default async function LocalizedCmsPageEn({
 
   let page = null;
   try {
-    page = await client.fetch(pageBySlugQuery, { slug, locale: "en" });
+    page = await client?.fetch(pageBySlugQuery, { slug, locale: "en" });
   } catch {
     page = null;
   }

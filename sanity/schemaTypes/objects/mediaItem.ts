@@ -18,7 +18,7 @@ export default defineType({
     },
     prepare({ title, subtitle, media }) {
       return {
-        title: title || "Visuel de galerie",
+        title: title || "Visuel",
         subtitle: subtitle || "Ajoute une image et un texte alternatif",
         media,
       };
@@ -28,9 +28,9 @@ export default defineType({
   fields: [
     defineField({
       name: "image",
-      title: "Photo a importer",
+      title: "Photo à importer",
       description:
-        "Glisse une image ici ou clique pour importer la photo. Formats conseilles: JPG, PNG, WebP. Poids recommande: 3 Mo max. Largeur recommandee: 2000 px minimum.",
+        "Glisse une image ici ou clique pour importer la photo. Formats conseillés : JPG, PNG, WebP. Largeur conseillée : 2000 px. Inutile de compresser, le site optimise les images automatiquement.",
       type: "image",
       options: {
         hotspot: true,
@@ -51,7 +51,7 @@ export default defineType({
     defineField({
       name: "alt",
       title: "Texte alternatif",
-      description: "Decris simplement ce que montre la photo. Renseigne FR et EN.",
+      description: "Décris simplement ce que montre la photo. Renseigne FR et EN.",
       type: "localizedString",
       validation: (Rule) => Rule.required().error("Ajoute un texte alternatif."),
     }),

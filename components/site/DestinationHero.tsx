@@ -1,3 +1,4 @@
+import { SiteImage } from "@/components/site/SiteImage";
 import { MessageCircle } from "lucide-react";
 import { Reveal } from "@/components/site/Reveal";
 import type { Locale } from "@/lib/i18n";
@@ -25,7 +26,7 @@ export function DestinationHero({
   return (
     <section className="relative min-h-[86vh] overflow-hidden pt-28 md:pt-36">
       <div className="absolute inset-0">
-        <img
+        <SiteImage
           src={safeImage}
           alt={title || "Destination hero"}
           className={`h-full w-full object-cover object-center ${

@@ -34,7 +34,9 @@ export function ContactSection({
 }) {
   const contact = content ?? (locale === "en" ? { ...siteData.contact, ...siteDataEnSeed.contact } : siteData.contact);
   const copy = getUiCopy(locale).contact;
-  const whatsappMethod = contact.methods.find((method) => method.label === "WhatsApp");
+  const whatsappMethod =
+    contact.methods.find((method) => method.href.includes("wa.me")) ??
+    contact.methods.find((method) => method.label === "WhatsApp");
   const backgroundWord = content?.backgroundWord ?? "Join";
   const eyebrow = content?.eyebrow ?? copy.kicker;
   const primaryCta = content?.primaryCta ?? { label: copy.whatsapp, href: whatsappMethod?.href ?? "/#contact" };
@@ -119,7 +121,12 @@ export function ContactSection({
               <Reveal delay={0.08}>
                 <div className="relative lg:pt-6">
                   <div className="pointer-events-none absolute -left-4 top-3 hidden h-28 w-28 rounded-full bg-[radial-gradient(circle,rgba(214,185,139,0.18),transparent_68%)] blur-2xl lg:block" />
-                  <ContactForm locale={locale} interests={contact.formInterests} />
+                  <ContactForm
+                    locale={locale}
+                    interests={contact.formInterests}
+                    whatsappHref={whatsappMethod?.href}
+                    emailHref={contact.methods.find((method) => method.href.startsWith("mailto:"))?.href}
+                  />
                 </div>
               </Reveal>
             </div>

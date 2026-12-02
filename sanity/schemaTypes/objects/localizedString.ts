@@ -15,14 +15,12 @@ export default defineType({
   fields: [
     defineField({
       name: "fr",
-      title: "Francais",
-      description: "Version francaise.",
+      title: "🇫🇷 Français",
       type: "string",
     }),
     defineField({
       name: "en",
-      title: "English",
-      description: "English version.",
+      title: "🇬🇧 English",
       type: "string",
     }),
   ],

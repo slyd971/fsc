@@ -16,16 +16,16 @@ export default defineType({
   fields: [
     defineField({
       name: "fr",
-      title: "Slug francais",
-      description: "Genere depuis le titre francais. Reserve aux admins.",
+      title: "🇫🇷 URL française",
+      description: "Générée depuis le titre. Réservé aux admins.",
       type: "slug",
       options: { source: "title.fr" },
       readOnly: readOnlyForContributors,
     }),
     defineField({
       name: "en",
-      title: "Slug anglais",
-      description: "Genere depuis le titre anglais. Reserve aux admins.",
+      title: "🇬🇧 URL anglaise",
+      description: "Générée depuis le titre. Réservé aux admins.",
       type: "slug",
       options: { source: "title.en" },
       readOnly: readOnlyForContributors,

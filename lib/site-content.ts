@@ -549,7 +549,8 @@ async function safeFetch<T>(
     }
 
     return await client.fetch<T>(query, params, getSanityFetchOptions(tags));
-  } catch {
+  } catch (error) {
+    console.error("[sanity] fetch failed, falling back to seed content", { tags, error });
     return null;
   }
 }
@@ -622,11 +623,21 @@ export async function getGalleryItems(locale: Locale = defaultLocale): Promise<G
 
 export async function getHomePageContent(locale: Locale = defaultLocale): Promise<HomePageContent> {
   const fallback = fallbackHome(locale);
-  const page = await safeFetch<CmsPage>(
-    pageByIdQuery,
-    { id: "page.home", locale },
-    ["page", "page:home", `page:home:${locale}`],
-  );
+  // Sections left empty in the Studio show the full collections (all trips,
+  // latest photos, all testimonials), exactly like the dedicated pages.
+  const [page, trips, galleryItems, testimonials] = await Promise.all([
+    safeFetch<CmsPage>(
+      pageByIdQuery,
+      { id: "page.home", locale },
+      ["page", "page:home", `page:home:${locale}`],
+    ),
+    getTrips(locale),
+    getGalleryItems(locale),
+    getTestimonials(locale),
+  ]);
+  fallback.destinations.items = trips;
+  fallback.gallery.items = galleryItems;
+  fallback.testimonials.items = testimonials;
 
   if (!page?.blocks?.length) {
     return fallback;

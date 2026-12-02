@@ -1,3 +1,4 @@
+import { SiteImage } from "@/components/site/SiteImage";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { Reveal } from "@/components/site/Reveal";
@@ -71,7 +72,7 @@ export function DestinationPreviewSection({
           {destinations.map((destination, index) => (
             <Reveal key={destination.slug} delay={0.06 * index}>
               <article className="theme-border theme-panel-dark group relative min-h-[34rem] overflow-hidden rounded-[2.4rem] border lg:min-h-[44rem]">
-                <img
+                <SiteImage
                   src={destination.image}
                   alt={destination.imageAlt}
                   className={`absolute inset-0 h-full w-full object-cover transition duration-700 group-hover:scale-[1.04] ${

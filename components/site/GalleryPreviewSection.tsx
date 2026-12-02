@@ -1,4 +1,5 @@
 "use client";
+import { SiteImage } from "@/components/site/SiteImage";
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
@@ -130,7 +131,7 @@ export function GalleryPreviewSection({
                         : "theme-border theme-panel-soft"
                     }`}
                   >
-                    <img
+                    <SiteImage
                       src={image.image}
                       alt={image.alt}
                       className="aspect-[4/5] w-full object-cover transition duration-700 group-hover:scale-[1.04]"
@@ -154,7 +155,7 @@ export function GalleryPreviewSection({
                   className="theme-border theme-panel-soft group overflow-hidden rounded-[1.7rem] border text-left sm:rounded-[2rem]"
                 >
                   <div className="grid grid-cols-[0.9fr_1.1fr] items-stretch">
-                    <img
+                    <SiteImage
                       src={sideImages[2].image}
                       alt={sideImages[2].alt}
                       className="h-full w-full object-cover transition duration-700 group-hover:scale-[1.04]"
@@ -192,7 +193,7 @@ export function GalleryPreviewSection({
                     transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
                     className="absolute inset-0"
                   >
-                    <img
+                    <SiteImage
                       src={activeImage.image}
                       alt={activeImage.alt}
                       className="absolute inset-0 h-full w-full object-cover"

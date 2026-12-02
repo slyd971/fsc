@@ -197,7 +197,7 @@ export const siteData = {
         title: "Afterglow du crew",
         poster: "/fsc-crew-1.jpg",
       },
-    ] satisfies VideoShowcaseItem[],
+    ] as VideoShowcaseItem[],
     cta: {
       label: "Voir l'énergie",
       href: "https://www.instagram.com/frenchsocacrew/",

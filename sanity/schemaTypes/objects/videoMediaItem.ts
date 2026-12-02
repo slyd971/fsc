@@ -2,7 +2,7 @@ import { defineField, defineType } from "sanity";
 
 export default defineType({
   name: "videoMediaItem",
-  title: "Video item",
+  title: "Vidéo",
   type: "object",
   options: {
     collapsible: false,
@@ -28,7 +28,7 @@ export default defineType({
       name: "image",
       title: "Image de couverture",
       description:
-        "Image affichée avant lecture ou si aucune vidéo n'est fournie. Formats conseilles: JPG, PNG, WebP. Poids recommande: 3 Mo max. Largeur recommandee: 2000 px minimum.",
+        "Image affichée avant lecture ou si aucune vidéo n'est fournie. Formats conseillés: JPG, PNG, WebP. Poids recommandé : 3 Mo max. Largeur recommandée : 2000 px minimum.",
       type: "image",
       options: {
         hotspot: true,
@@ -51,7 +51,7 @@ export default defineType({
       name: "videoFile",
       title: "Fichier vidéo",
       description:
-        "Importe ici un fichier MP4, MOV ou WebM. Format recommande: MP4. Poids recommande: 50 Mo max, 100 Mo grand maximum. Resolution conseillee: 1080p maximum.",
+        "Importe ici un fichier MP4, MOV ou WebM. Format recommandé : MP4. Poids recommandé : 50 Mo max, 100 Mo grand maximum. Résolution conseillée : 1080p maximum.",
       type: "file",
       options: {
         accept: "video/mp4,video/quicktime,video/webm",
@@ -61,7 +61,7 @@ export default defineType({
       name: "videoUrl",
       title: "URL vidéo externe",
       description:
-        "Optionnel. Colle ici un lien direct vers un fichier video (.mp4, .mov, .webm) si tu n'importes pas de fichier. Les pages Instagram, TikTok et YouTube ne sont pas des fichiers directs.",
+        "Optionnel. Colle ici un lien direct vers un fichier vidéo (.mp4, .mov, .webm) si tu n'importes pas de fichier. Les pages Instagram, TikTok et YouTube ne sont pas des fichiers directs.",
       type: "url",
     }),
   ],

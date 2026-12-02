@@ -1,3 +1,4 @@
+import { SiteImage } from "@/components/site/SiteImage";
 import { Reveal } from "@/components/site/Reveal";
 import type { ExperienceBlock } from "@/data/site";
 
@@ -17,7 +18,7 @@ export function EventBlock({ event, index }: EventBlockProps) {
             isEven ? "" : "lg:order-2"
           }`}
         >
-          <img
+          <SiteImage
             src={event.image}
             alt={event.title}
             className="h-[240px] w-full object-cover sm:h-[290px] lg:h-[320px] xl:h-[340px]"

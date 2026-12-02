@@ -1,258 +1,106 @@
-# Guide Back-Office FSC
+# Guide du back-office French Soca Crew
 
-## Version simple pour client non technique
+Ce guide explique comment modifier le site French Soca Crew sans aucune connaissance technique.
 
-Ce guide explique comment mettre a jour le contenu du site French Soca Crew depuis le back-office Sanity.
+## 1. Se connecter
 
-## 1. Acces au back-office
+Le back-office est à l'adresse **https://frenchsocacrew.com/studio**.
 
-Le back-office est disponible a l'adresse:
+Connectez-vous avec le compte (Google, GitHub ou email) qui a été invité sur le projet Sanity. Si vous voyez « accès refusé », demandez une invitation à l'administrateur.
 
-`/studio`
+## 2. Le menu, dans l'ordre du site
 
-Exemple en local:
+| Menu | Ce que ça modifie sur le site |
+|---|---|
+| 🏠 **Page d'accueil** | Toutes les sections de l'accueil : bandeau d'ouverture, à propos, vidéos, trips, galerie, témoignages, contact |
+| 🌍 **Trips** | Les voyages : carte dans la liste, page détail, moments, packs et prix |
+| 🖼 **Galerie photos** | Les photos, rangées par dossier (London, Rotterdam…) |
+| 💬 **Témoignages** | Les avis des voyageurs |
+| 📄 **Textes des pages** | L'introduction des pages « Trips » et « Galerie » |
+| ⚙️ **Réglages du site** | Coordonnées (WhatsApp, email, Instagram), menu du haut, réseaux sociaux |
 
-`http://localhost:3000/studio`
+## 3. La règle d'or : modifier → Publier → Voir sur le site
 
-ou
+1. Ouvrez un élément et modifiez les champs. Tout est enregistré automatiquement **en brouillon** : rien n'est visible sur le site.
+2. Cliquez sur le bouton vert **Publish** (en bas à droite). C'est seulement à ce moment-là que le site change.
+3. Cliquez sur la flèche à côté de Publish puis **Voir sur le site** pour vérifier le résultat (comptez jusqu'à 1 minute de mise à jour).
 
-`http://localhost:3001/studio`
+En cas d'erreur, l'onglet **History** (horloge en haut à droite) permet de revenir à une version précédente.
 
-Selon le port utilise.
+## 4. Les champs Français / English
 
-## 2. Ce qu'il est possible de modifier facilement aujourd'hui
+Chaque texte a deux cases côte à côte : 🇫🇷 Français et 🇬🇧 English.
 
-Depuis Sanity, il est deja possible de modifier:
+- Le français est obligatoire : c'est la langue principale du site.
+- Si l'anglais est vide, la version anglaise du site affiche le texte français.
 
-- le hero de la homepage
-- la section intro / a propos
-- le bloc video de la homepage
-- le bloc destinations
-- le bloc galerie
-- le bloc temoignages
-- le bloc contact
-- les trips
-- les destinations
-- les temoignages
-- la galerie photo
+## 5. Tâches courantes
 
-## 3. Important a savoir sur le bloc video
+### Changer le numéro WhatsApp ou l'email
 
-Aujourd'hui, le bloc video permet bien d'ajouter de vraies videos depuis Sanity.
+⚙️ **Réglages du site** → **Coordonnées de contact** → cliquez sur la ligne à modifier.
 
-Concretement:
+- **Type** : WhatsApp, Email, Téléphone ou Instagram (choisit l'icône)
+- **Valeur visible** : ce qui est écrit sur le site, ex. `+33 6 12 34 56 78`
+- **Lien** : ce qui s'ouvre au clic
+  - WhatsApp : `https://wa.me/33612345678` (indicatif 33, sans le 0, sans + ni espaces)
+  - Email : `mailto:contact@exemple.com`
+  - Téléphone : `tel:+33612345678`
 
-- oui, on peut modifier le titre, le texte et le bouton du bloc video
-- oui, on peut ajouter, retirer et reordonner les elements du bloc
-- oui, on peut uploader un vrai fichier video dans Sanity
-- oui, on peut aussi coller une URL video directe
-- oui, on peut ajouter une image de couverture en fallback
-- attention: un lien de page Instagram, TikTok ou YouTube n'est pas une video directe
+Le formulaire de contact du site envoie les demandes vers ce WhatsApp (ou vers l'email s'il n'y a pas de WhatsApp).
 
-## 4. Conclusion simple sur les videos
+### Ajouter un trip
 
-### Est-ce facile actuellement d'ajouter des videos depuis Sanity ?
+🌍 **Trips** → bouton **+** en haut de la liste.
 
-La reponse courte:
+Remplissez au minimum : **Titre**, **Image de carte**, **Description courte**. Dans l'onglet **Réglages**, l'**Ordre d'affichage** définit la position (1 = en premier). L'adresse de la page (URL) est créée par un administrateur.
 
-Oui.
+### Ajouter des photos à la galerie
 
-La reponse precise:
+🖼 **Galerie photos** → **Photos par dossier** → choisissez le dossier → bouton **+**.
 
-Le bloc "video" permet maintenant d'ajouter un fichier video importe dans Sanity ou une URL video directe. Si aucune video n'est fournie, le site affiche l'image de couverture.
+La photo est automatiquement rangée dans ce dossier. Ajoutez un titre et une courte description de l'image (« texte alternatif ») : elle sert aux malvoyants et à Google.
 
-## 5. Ce que le client peut faire tout de suite dans le bloc video
+Pour importer beaucoup de photos d'un coup, demandez à l'administrateur (import en masse disponible).
 
-Le client peut:
+### Ajouter un témoignage
 
-1. Ouvrir `Contenu principal`
-2. Ouvrir `Homepage`
-3. Descendre jusqu'au bloc `Video block`
-4. Modifier:
-   - l'eyebrow
-   - le titre
-   - le texte
-   - le bouton CTA
-5. Dans `items`, ajouter ou remplacer des elements video
-6. Pour chaque element:
-   - uploader une image de couverture
-   - renseigner le texte alternatif
-   - renseigner une legende optionnelle
-   - importer un fichier video ou coller une URL video directe
-7. Publier
+💬 **Témoignages** → **+**. Renseignez le prénom (ex. « Camille R. ») et la citation. Cochez **Mettre en avant** pour qu'il s'affiche en premier.
 
-## 6. Ce que le client ne peut pas faire aujourd'hui sans developpement
+### Modifier une section de l'accueil
 
-Le client ne peut pas aujourd'hui:
+🏠 **Page d'accueil** → **Sections de la page** → cliquez sur la section.
 
-- transformer automatiquement une page Instagram en fichier video exploitable
-- transformer automatiquement une page TikTok en fichier video exploitable
-- gerer des embeds sociaux avances sans evolution supplementaire
+- Modifiez le contenu d'une section existante plutôt que de la supprimer.
+- L'ordre des sections de l'accueil est fixe : les déplacer ne change rien.
+- Dans les sections Trips, Galerie et Témoignages, **laissez la liste vide** pour afficher automatiquement tous les trips, les photos les plus récentes et tous les témoignages. Remplissez-la seulement pour choisir une sélection précise.
 
-## 7. Bon format de video recommande
+### Ajouter une vidéo
 
-Formats recommandes:
+🏠 **Page d'accueil** → **Bloc vidéos** → **Vidéos** → **+**.
 
-- MP4
-- WebM
-- MOV
+- Importez un fichier **MP4** (50 Mo max conseillé, 1080p max) **ou** collez un lien direct vers un fichier `.mp4`.
+- Un lien de page Instagram, TikTok ou YouTube **ne fonctionne pas** : il faut le fichier vidéo lui-même.
+- Ajoutez toujours une image de couverture.
 
-Conseils:
+## 6. Formats conseillés
 
-- privilegier MP4 pour la compatibilite
-- garder des fichiers pas trop lourds
-- toujours ajouter une image de couverture
-- toujours remplir le texte alternatif
+| | Format | Taille |
+|---|---|---|
+| Photos | JPG, PNG ou WebP | 2000 px de large environ. Inutile de compresser : le site optimise les images automatiquement. |
+| Vidéos | MP4 | 50 Mo max conseillé, 1080p max |
 
-### Contraintes recommandees pour les videos
+## 7. Les boutons et liens
 
-- poids ideal: 50 Mo maximum
-- poids maximum conseille: 100 Mo
-- resolution conseillee: 1920x1080 maximum
-- format prefere: MP4
-- si vous utilisez une URL video, il faut un lien direct vers un fichier `.mp4`, `.mov` ou `.webm`
-- un lien vers une page Instagram, TikTok ou YouTube ne fonctionnera pas comme fichier video direct
+Dans un bouton, le champ **Lien** accepte :
 
-## 8. Bon format d'image recommande
+- une page du site : `/trips`, `/gallery`, `/#contact`
+- un lien complet : `https://…`, `mailto:…`, `tel:…`
 
-Formats recommandes:
+Le back-office signale en rouge un lien mal formé.
 
-- JPG
-- PNG
-- WebP
+## 8. Besoin d'aide ?
 
-Conseils:
-
-- poids recommande: 3 Mo maximum
-- largeur recommandee: 2000 px minimum pour les grands visuels
-- toujours remplir le texte alternatif
-- eviter les captures d'ecran floues ou trop compressees
-
-## 9. Comment modifier la homepage
-
-### Chemin
-
-`Contenu principal` -> `Homepage`
-
-### Blocs modifiables
-
-- Hero block
-- Intro block
-- Destinations block
-- Gallery block
-- Video block
-- Testimonials block
-- Contact block
-
-### Conseil important
-
-Ne pas supprimer un bloc si vous voulez seulement changer son contenu.
-Il vaut mieux ouvrir le bloc existant et modifier ses champs.
-
-## 10. Comment modifier le hero
-
-Dans `Homepage` -> `Hero block`, vous pouvez modifier:
-
-- micro-label
-- eyebrow
-- titre
-- texte principal
-- mot decoratif de fond
-- image
-- CTA principal
-- CTA secondaire
-- statistiques
-- mots du bandeau anime
-
-## 11. Comment modifier la section a propos
-
-Dans `Homepage` -> `Intro block`, vous pouvez modifier:
-
-- eyebrow
-- titre
-- texte principal
-- note sur l'image
-- petit texte lateral
-- titre lateral
-- image
-
-## 12. Comment modifier les destinations
-
-Dans `Homepage` -> `Destinations block`, vous pouvez modifier:
-
-- eyebrow
-- titre
-- description
-- bouton CTA
-- liste des destinations affichees
-
-Pour modifier le detail d'une destination:
-
-`Contenu principal` -> `Destinations`
-
-ou
-
-`Contenu principal` -> `Trips`
-
-Selon la structure du contenu a mettre a jour.
-
-## 13. Comment modifier la galerie
-
-Dans `Homepage` -> `Gallery block`, vous pouvez modifier:
-
-- eyebrow
-- titre
-- description
-- bouton CTA
-- photos affichees
-
-Pour gerer toutes les photos:
-
-`Contenu principal` -> `Galerie`
-
-## 14. Comment modifier les temoignages
-
-Dans `Homepage` -> `Testimonials block`, vous pouvez modifier:
-
-- eyebrow
-- titre
-- description
-- mot decoratif de fond
-- temoignages affiches
-
-Pour modifier les temoignages eux-memes:
-
-`Contenu principal` -> `Temoignages`
-
-## 15. Comment modifier le bloc contact
-
-Dans `Homepage` -> `Contact block`, vous pouvez modifier:
-
-- eyebrow
-- titre
-- texte
-- mot decoratif de fond
-- CTA principal
-- CTA secondaire
-
-## 16. Bonnes pratiques pour le client
-
-- toujours remplir le FR si le site principal est en francais
-- ne pas laisser le champ alt vide sur les images
-- utiliser des images propres et assez grandes
-- respecter les formats recommandes pour les images et videos
-- privilegier les fichiers legers pour garder un site rapide
-- cliquer sur `Publish` apres les modifications
-- verifier le rendu sur le site apres publication
-
-## 17. Resume ultra simple
-
-### Oui, le client peut maintenant facilement mettre a jour le bloc video
-
-Le client peut gerer:
-
-- le texte
-- le bouton
-- l'image de couverture
-- le fichier video
-- l'URL video directe
+- Un champ en rouge = une information obligatoire manque, le bouton Publish reste bloqué tant qu'elle n'est pas remplie.
+- Un élément affiché « Sans titre » dans une liste = son titre français est vide.
+- Pour tout le reste (nouvelle page, nouvelle section, changement de design), contactez l'administrateur.

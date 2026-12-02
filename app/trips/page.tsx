@@ -1,3 +1,4 @@
+import { SiteImage } from "@/components/site/SiteImage";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { Reveal } from "@/components/site/Reveal";
@@ -46,7 +47,7 @@ export default async function TripsPage() {
           {destinations.map((destination, index) => (
             <Reveal key={destination.slug} delay={0.08 * index}>
               <article className="theme-border theme-panel-soft relative z-10 overflow-hidden rounded-[2rem] border">
-                <img
+                <SiteImage
                   src={destination.image}
                   alt={destination.imageAlt}
                   className="h-[360px] w-full object-cover"
