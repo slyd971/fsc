@@ -13,7 +13,7 @@
  *
  * Usage:
  *   npm run seed:sanity                       # dry run
- *   FSC_WHATSAPP=336XXXXXXXX FSC_EMAIL=contact@domaine.com npm run seed:sanity -- --write
+ *   FSC_EMAIL=autre@domaine.com npm run seed:sanity -- --write
  */
 import { createHash } from "node:crypto";
 import { existsSync, readFileSync } from "node:fs";
@@ -27,7 +27,10 @@ const WRITE = process.argv.includes("--write");
 const WHATSAPP =
   process.env.FSC_WHATSAPP?.replace(/\D/g, "") ||
   siteData.contact.methods.find((method) => method.href.includes("wa.me"))?.href.match(/wa\.me\/(\d+)/)?.[1];
-const EMAIL = process.env.FSC_EMAIL?.trim() || undefined;
+// Email: env override, otherwise the address already set in data/site.ts.
+const EMAIL =
+  process.env.FSC_EMAIL?.trim() ||
+  siteData.contact.methods.find((method) => method.href.startsWith("mailto:"))?.href.replace(/^mailto:/, "");
 const PUBLIC_DIR = path.resolve(process.cwd(), "public");
 
 const client = getCliClient({ apiVersion: "2026-03-30" });
@@ -132,11 +135,8 @@ function buildDocuments(existingGalleryHashes: Set<string>) {
   if (WHATSAPP) {
     notes.push(`Coordonnées : WhatsApp https://wa.me/${WHATSAPP}.`);
   }
-  if (!EMAIL) {
-    notes.push(
-      "Coordonnées : aucun email importé (hello@frenchsocacrew.com ne reçoit pas de mails). " +
-        "Le site n'affichera plus d'email ; à ajouter dans « Réglages du site → Coordonnées » quand une adresse fonctionne.",
-    );
+  if (EMAIL) {
+    notes.push(`Coordonnées : email ${EMAIL}.`);
   }
 
   docs.push({

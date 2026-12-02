@@ -265,9 +265,9 @@ export const siteDataEnSeed = {
       },
       {
         label: "Email",
-        value: "hello@frenchsocacrew.com",
+        value: "frenchsocacrew@gmail.com",
         detail: "Partnerships, media and detailed requests",
-        href: "mailto:hello@frenchsocacrew.com",
+        href: "mailto:frenchsocacrew@gmail.com",
         icon: "mail",
       },
     ] satisfies ContactMethod[],
