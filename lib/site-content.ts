@@ -313,7 +313,7 @@ function fallbackHome(locale: Locale): HomePageContent {
         formInterests: [...siteDataEnSeed.contact.formInterests],
         eyebrow: "Final call",
         backgroundWord: "Join",
-        primaryCta: { label: "Book on WhatsApp", href: "https://wa.me/33612345678" },
+        primaryCta: { label: "Book on WhatsApp", href: "https://wa.me/33685741516" },
         secondaryCta: { label: "See the roads", href: "/trips" },
       },
       testimonials: {

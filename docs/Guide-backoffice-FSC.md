@@ -41,11 +41,11 @@ Chaque texte a deux cases côte à côte : 🇫🇷 Français et 🇬🇧 Englis
 ⚙️ **Réglages du site** → **Coordonnées de contact** → cliquez sur la ligne à modifier.
 
 - **Type** : WhatsApp, Email, Téléphone ou Instagram (choisit l'icône)
-- **Valeur visible** : ce qui est écrit sur le site, ex. `+33 6 12 34 56 78`
+- **Valeur visible** : ce qui est écrit sur le site, ex. `+33 6 XX XX XX XX`
 - **Lien** : ce qui s'ouvre au clic
-  - WhatsApp : `https://wa.me/33612345678` (indicatif 33, sans le 0, sans + ni espaces)
+  - WhatsApp : `https://wa.me/336XXXXXXXX` (indicatif 33, sans le 0, sans + ni espaces)
   - Email : `mailto:contact@exemple.com`
-  - Téléphone : `tel:+33612345678`
+  - Téléphone : `tel:+336XXXXXXXX`
 
 Le formulaire de contact du site envoie les demandes vers ce WhatsApp (ou vers l'email s'il n'y a pas de WhatsApp).
 

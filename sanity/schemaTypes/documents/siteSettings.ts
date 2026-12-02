@@ -71,13 +71,13 @@ export default defineType({
               validation: (Rule) => Rule.required().error("Choisis le type de contact."),
             }),
             defineField({ name: "label", title: "Nom affiché", description: "Ex. « WhatsApp »", type: "localizedString" }),
-            defineField({ name: "value", title: "Valeur visible", description: "Ex. « +33 6 12 34 56 78 » ou « hello@… »", type: "localizedString" }),
+            defineField({ name: "value", title: "Valeur visible", description: "Ex. « +33 6 XX XX XX XX » ou « hello@… »", type: "localizedString" }),
             defineField({ name: "detail", title: "Précision", description: "Ex. « Réponse sous 24 h »", type: "localizedString" }),
             defineField({
               name: "href",
               title: "Lien",
               description:
-                "WhatsApp : https://wa.me/33612345678 (indicatif sans + ni espaces) · Email : mailto:adresse@domaine.com · Téléphone : tel:+33612345678",
+                "WhatsApp : https://wa.me/336XXXXXXXX (indicatif sans + ni espaces) · Email : mailto:adresse@domaine.com · Téléphone : tel:+336XXXXXXXX",
               type: "string",
               validation: (Rule) =>
                 Rule.required().custom((value?: string) =>

@@ -260,7 +260,7 @@ export const siteDataEnSeed = {
         label: "WhatsApp",
         value: "Bookings and fast trip questions",
         detail: "Best channel to reserve your spot",
-        href: "https://wa.me/33612345678",
+        href: "https://wa.me/33685741516",
         icon: "message-circle",
       },
       {

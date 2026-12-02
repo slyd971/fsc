@@ -360,7 +360,7 @@ export const siteData = {
         label: "WhatsApp",
         value: "Réservations et questions rapides sur les trips",
         detail: "Le meilleur canal pour réserver ta place",
-        href: "https://wa.me/33612345678",
+        href: "https://wa.me/33685741516",
         icon: "message-circle",
       },
       {

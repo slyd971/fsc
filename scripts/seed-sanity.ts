@@ -13,7 +13,7 @@
  *
  * Usage:
  *   npm run seed:sanity                       # dry run
- *   FSC_WHATSAPP=33612345678 FSC_EMAIL=contact@domaine.com npm run seed:sanity -- --write
+ *   FSC_WHATSAPP=336XXXXXXXX FSC_EMAIL=contact@domaine.com npm run seed:sanity -- --write
  */
 import { createHash } from "node:crypto";
 import { existsSync, readFileSync } from "node:fs";
@@ -23,7 +23,10 @@ import { siteData, destinationPages } from "../data/site";
 import { siteDataEnSeed, destinationPagesEnSeed } from "../data/site-en-seed";
 
 const WRITE = process.argv.includes("--write");
-const WHATSAPP = process.env.FSC_WHATSAPP?.replace(/\D/g, "") || undefined;
+// WhatsApp: env override, otherwise the number already set in data/site.ts.
+const WHATSAPP =
+  process.env.FSC_WHATSAPP?.replace(/\D/g, "") ||
+  siteData.contact.methods.find((method) => method.href.includes("wa.me"))?.href.match(/wa\.me\/(\d+)/)?.[1];
 const EMAIL = process.env.FSC_EMAIL?.trim() || undefined;
 const PUBLIC_DIR = path.resolve(process.cwd(), "public");
 
@@ -94,14 +97,16 @@ function buildDocuments(existingGalleryHashes: Set<string>) {
   // Site settings -----------------------------------------------------------
   const instagram = siteData.contact.methods.find((method) => method.icon === "instagram");
   const instagramEn = siteDataEnSeed.contact.methods.find((method) => method.icon === "instagram");
+  const whatsapp = siteData.contact.methods.find((method) => method.icon === "message-circle");
+  const whatsappEn = siteDataEnSeed.contact.methods.find((method) => method.icon === "message-circle");
   const contactMethods = [
     WHATSAPP && {
       _key: "contact-whatsapp",
       _type: "object",
       icon: "message-circle",
       label: ls("WhatsApp", "WhatsApp"),
-      value: ls(`+${WHATSAPP}`, `+${WHATSAPP}`),
-      detail: ls("Réponse rapide", "Fast reply"),
+      value: ls(whatsapp?.value ?? "WhatsApp", whatsappEn?.value ?? whatsapp?.value ?? "WhatsApp"),
+      detail: ls(whatsapp?.detail ?? "", whatsappEn?.detail ?? whatsapp?.detail ?? ""),
       href: `https://wa.me/${WHATSAPP}`,
     },
     EMAIL && {
@@ -124,11 +129,13 @@ function buildDocuments(existingGalleryHashes: Set<string>) {
     },
   ].filter(Boolean);
 
-  if (!WHATSAPP || !EMAIL) {
+  if (WHATSAPP) {
+    notes.push(`Coordonnées : WhatsApp https://wa.me/${WHATSAPP}.`);
+  }
+  if (!EMAIL) {
     notes.push(
-      `Coordonnées : ${[!WHATSAPP && "WhatsApp", !EMAIL && "email"].filter(Boolean).join(" et ")} non fourni(s) — ` +
-        "le site garde les valeurs par défaut tant que « Réglages du site → Coordonnées » ne contient que Instagram. " +
-        "À compléter dans le Studio dès que les vraies coordonnées sont connues.",
+      "Coordonnées : aucun email importé (hello@frenchsocacrew.com ne reçoit pas de mails). " +
+        "Le site n'affichera plus d'email ; à ajouter dans « Réglages du site → Coordonnées » quand une adresse fonctionne.",
     );
   }
 
