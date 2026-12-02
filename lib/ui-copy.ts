@@ -63,11 +63,11 @@ export const uiCopy = {
     },
     galleryPreview: {
       kicker: "Galerie",
-      titleLine1: "Mémoire en",
-      titleLine2: "mouvement.",
+      titleLine1: "Nos",
+      titleLine2: "photos.",
       description:
-        "L'archive doit paraître curée, pas simplement affichée. Des fragments d'énergie de road, de chaleur urbaine, de rythme costume et de preuves nocturnes que l'expérience crew vit bien au-delà du trip.",
-      cta: "Explorer la galerie complète",
+        "Les photos de nos derniers carnavals.",
+      cta: "Voir la galerie",
       archive: "Archive vivante",
       archiveText:
         "Certaines images portent la ville. D'autres portent les personnes. D'autres encore capturent exactement cette sensation qui donne envie au crew d'y retourner.",
@@ -79,15 +79,15 @@ export const uiCopy = {
       atmosphereText: "Chaleur des villes. Appel de la nuit. Souvenirs partagés.",
     },
     testimonials: {
-      kicker: "Voix du crew",
-      titleLine1: "Échos de",
-      titleLine2: "la road.",
+      kicker: "Témoignages",
+      titleLine1: "Ils sont partis",
+      titleLine2: "avec nous.",
       description:
-        "La confiance fonctionne mieux quand elle paraît vécue. Ce ne sont pas des avis trop polis, mais des fragments de ce que l'on ressent vraiment sur la road quand on a bougé avec le crew.",
+        "Ce qu'en disent celles et ceux qui ont déjà fait la road avec nous.",
       voice: "Voix de la road",
     },
     contact: {
-      kicker: "Dernier appel",
+      kicker: "Contact",
       title: "Rejoins la prochaine road.",
       descriptionSuffix:
         "C'est ici qu'un trip devient un vrai move de crew, qu'une réservation devient un plan et que le prochain souvenir commence à prendre forme.",
@@ -118,6 +118,10 @@ export const uiCopy = {
     },
     galleryPage: {
       kicker: "Galerie",
+      all: "Tout",
+      close: "Fermer",
+      previous: "Photo précédente",
+      next: "Photo suivante",
     },
   },
   en: {
@@ -182,11 +186,11 @@ export const uiCopy = {
     },
     galleryPreview: {
       kicker: "Gallery",
-      titleLine1: "Memory in",
-      titleLine2: "motion.",
+      titleLine1: "Our",
+      titleLine2: "photos.",
       description:
-        "The archive should feel curated, not simply shown. Fragments of road energy, city warmth, costume rhythm and late-night proof that the crew experience lives beyond the trip itself.",
-      cta: "Explore full gallery",
+        "Photos from our latest carnivals.",
+      cta: "See the gallery",
       archive: "Living archive",
       archiveText:
         "Some frames carry the city. Some carry the people. Some hold the exact feeling that makes a crew want to run it back.",
@@ -198,15 +202,15 @@ export const uiCopy = {
       atmosphereText: "Warm cities. Night pull. Shared recall.",
     },
     testimonials: {
-      kicker: "Crew voices",
-      titleLine1: "Echoes from",
-      titleLine2: "the road.",
+      kicker: "Testimonials",
+      titleLine1: "They came",
+      titleLine2: "with us.",
       description:
-        "Trust lands best when it feels lived in. These are not polished reviews, but fragments of what the road actually feels like once people have moved with the crew.",
+        "What people who've already done the road with us say.",
       voice: "Road voice",
     },
     contact: {
-      kicker: "Final call",
+      kicker: "Contact",
       title: "Join the next road.",
       descriptionSuffix:
         "This is where a trip turns into a crew move, a booking becomes a plan and the next memory starts taking shape.",
@@ -237,6 +241,10 @@ export const uiCopy = {
     },
     galleryPage: {
       kicker: "Gallery",
+      all: "All",
+      close: "Close",
+      previous: "Previous photo",
+      next: "Next photo",
     },
   },
 } as const;

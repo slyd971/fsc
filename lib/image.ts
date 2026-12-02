@@ -1,4 +1,4 @@
-const OPTIMIZABLE_HOSTS = new Set(["cdn.sanity.io", "images.unsplash.com"]);
+const OPTIMIZABLE_HOSTS = new Set(["cdn.sanity.io"]);
 
 export function isOptimizableSrc(src: string | undefined): src is string {
   if (!src) {

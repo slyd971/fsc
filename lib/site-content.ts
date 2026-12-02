@@ -640,7 +640,18 @@ export async function getGalleryItems(locale: Locale = defaultLocale): Promise<G
     ["gallery", `gallery:${locale}`],
   );
 
-  return items?.length ? mapGallery(items, locale) : fallbackGallery(locale);
+  return uniqueByImage(items?.length ? mapGallery(items, locale) : fallbackGallery(locale));
+}
+
+/** The same photo imported twice (under two names) is shown only once. */
+function uniqueByImage(items: GalleryItem[]) {
+  const seen = new Set<string>();
+  return items.filter((item) => {
+    const key = item.image.split("?")[0];
+    if (seen.has(key)) return false;
+    seen.add(key);
+    return true;
+  });
 }
 
 export async function getHomePageContent(locale: Locale = defaultLocale): Promise<HomePageContent> {

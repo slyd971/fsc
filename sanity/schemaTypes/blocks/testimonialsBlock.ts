@@ -18,7 +18,7 @@ export default defineType({
     defineField({ name: "eyebrow", title: "Sur-titre", type: "localizedString", fieldset: "content" }),
     defineField({ name: "title", title: "Titre", type: "localizedString", fieldset: "content" }),
     defineField({ name: "body", title: "Texte", type: "localizedText", fieldset: "content" }),
-    defineField({ name: "backgroundWord", title: "Mot décoratif en fond", type: "localizedString", fieldset: "content" }),
+    defineField({ name: "backgroundWord", title: "Mot décoratif en fond", type: "localizedString", fieldset: "content", hidden: true }),
     defineField({ name: "items", title: "Témoignages affichés", description: "Vide = tous les témoignages.", type: "array", of: [{ type: "reference", to: [{ type: "testimonial" }] }], fieldset: "content" }),
   ],
 });
