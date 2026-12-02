@@ -53,6 +53,21 @@ export default defineType({
       type: "localizedString",
     }),
     defineField({
+      name: "format",
+      title: "Format de la vidéo",
+      description: "Verticale pour une vidéo filmée au téléphone (reel, story), horizontale pour un clip 16:9.",
+      type: "string",
+      options: {
+        list: [
+          { title: "Verticale (9:16)", value: "vertical" },
+          { title: "Horizontale (16:9)", value: "horizontal" },
+        ],
+        layout: "radio",
+        direction: "horizontal",
+      },
+      initialValue: "vertical",
+    }),
+    defineField({
       name: "videoFile",
       title: "Fichier vidéo",
       description: `Importe la vidéo ici. ${VIDEO_GUIDE}`,

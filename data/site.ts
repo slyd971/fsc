@@ -66,6 +66,8 @@ export type VideoShowcaseItem = {
   title: string;
   poster: string;
   src?: string;
+  /** "vertical" (9:16, default) for phone videos, "horizontal" (16:9) for landscape clips. */
+  format?: "vertical" | "horizontal";
 };
 
 export type ContactMethod = {

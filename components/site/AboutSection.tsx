@@ -57,11 +57,6 @@ export function AboutSection({
         sideTitle: sideNoteByLocale.fr.title,
       };
   const about = content ?? fallbackAbout;
-  const sideNote = {
-    kicker: content?.sideKicker ?? fallbackAbout.sideKicker ?? sideNoteByLocale[locale].kicker,
-    title: content?.sideTitle ?? fallbackAbout.sideTitle ?? sideNoteByLocale[locale].title,
-  };
-  const mediaNote = content?.mediaNote ?? fallbackAbout.mediaNote ?? imageNoteByLocale[locale];
 
   return (
     <section className="theme-border section-about relative overflow-hidden border-t px-4 py-16 sm:px-8 sm:py-22 lg:px-12 lg:py-28" id="about">
@@ -74,27 +69,12 @@ export function AboutSection({
         <div className="grid gap-10 lg:grid-cols-[0.88fr_1.12fr] lg:gap-14">
           <Reveal>
             <div className="relative">
-              <div className="theme-border theme-panel-dark overflow-hidden rounded-[2.2rem] border">
+              <div className="overflow-hidden rounded-[1.6rem] sm:rounded-[2rem]">
                 <SiteImage
                   src={about.image ?? "/London/nhc1.jpg"}
                   alt={about.imageAlt ?? imageAltByLocale[locale]}
                   className="h-[28rem] w-full object-cover sm:h-[36rem] lg:h-[48rem]"
                 />
-                <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(0,0,0,0.06),rgba(0,0,0,0.76))]" />
-                <div className="absolute inset-x-5 bottom-5 sm:inset-x-7 sm:bottom-7">
-                  <div className="text-muted max-w-[15rem] border-t border-[var(--line-strong)] pt-3 text-[11px] uppercase tracking-[0.28em]">
-                    {mediaNote}
-                  </div>
-                </div>
-              </div>
-
-              <div className="theme-border theme-surface-elevated absolute -right-2 -bottom-8 hidden max-w-[16rem] rounded-[1.6rem] border p-5 backdrop-blur-md lg:block">
-                <div className="text-[10px] uppercase tracking-[0.28em] text-[var(--accent)]">
-                  {sideNote.kicker}
-                </div>
-                <div className="display-font theme-text-strong mt-3 text-[1.75rem] uppercase leading-[0.9]">
-                  {sideNote.title}
-                </div>
               </div>
             </div>
           </Reveal>
@@ -113,9 +93,6 @@ export function AboutSection({
                     <span className="block">{about.title}</span>
                   )}
                 </h2>
-                <div className="text-muted-soft hidden text-[10px] uppercase tracking-[0.34em] lg:block">
-                  01
-                </div>
               </div>
 
               <div className="mt-8 max-w-2xl">

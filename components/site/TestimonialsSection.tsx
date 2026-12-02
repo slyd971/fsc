@@ -68,17 +68,17 @@ export function TestimonialsSection({
           </div>
         </Reveal>
 
-        <div className="mt-8 grid gap-4 md:grid-cols-2 lg:grid-cols-3 lg:gap-5">
+        <div className="mt-10 grid gap-10 md:grid-cols-2 lg:grid-cols-3 lg:gap-12">
           {items.map((testimonial, index) => (
             <Reveal key={`${testimonial.name}-${index}`} delay={0.06 * index}>
-              <figure className="theme-border theme-panel-soft flex h-full flex-col rounded-[1.6rem] border p-6 sm:rounded-[2rem] sm:p-7">
+              <figure className="theme-border flex h-full flex-col border-t pt-5 sm:pt-6">
                 <div aria-hidden className="display-font text-5xl leading-none text-[var(--accent)]">
                   “
                 </div>
                 <blockquote className="theme-text-strong mt-2 flex-1 text-base leading-7 sm:text-[1.05rem] sm:leading-8">
                   {testimonial.quote}
                 </blockquote>
-                <figcaption className="theme-border mt-6 border-t pt-4">
+                <figcaption className="mt-6">
                   <div className="display-font text-lg uppercase leading-none text-[var(--accent)]">
                     {testimonial.name}
                   </div>

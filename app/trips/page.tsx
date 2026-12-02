@@ -43,16 +43,16 @@ export default async function TripsPage() {
       <section className="relative overflow-hidden py-12 md:py-20">
         <div className="theme-section-trips-bg absolute inset-0" />
         <div className="theme-section-trips-overlay absolute inset-0 opacity-80" />
-        <div className="section-shell grid gap-6 lg:grid-cols-2">
+        <div className="section-shell grid gap-12 lg:grid-cols-2 lg:gap-8">
           {destinations.map((destination, index) => (
             <Reveal key={destination.slug} delay={0.08 * index}>
-              <article className="theme-border theme-panel-soft relative z-10 overflow-hidden rounded-[2rem] border">
+              <article className="relative z-10">
                 <SiteImage
                   src={destination.image}
                   alt={destination.imageAlt}
-                  className="h-[360px] w-full object-cover"
+                  className="aspect-[4/3] w-full rounded-[1.6rem] object-cover sm:rounded-[2rem]"
                 />
-                <div className="p-6 md:p-8">
+                <div className="pt-5 md:pt-6">
                   <div className="text-[10px] uppercase tracking-[0.28em] text-[var(--accent)]">
                     {destination.eyebrow}
                   </div>
