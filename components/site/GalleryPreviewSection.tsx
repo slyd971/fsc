@@ -1,4 +1,5 @@
 "use client";
+import { splitWords } from "@/lib/helpers";
 import { SiteImage } from "@/components/site/SiteImage";
 
 import Link from "next/link";
@@ -12,7 +13,7 @@ import { withLocalePath } from "@/lib/i18n";
 import { getUiCopy } from "@/lib/ui-copy";
 
 function getSectionTitleLines(title: string) {
-  const words = title.trim().split(/\s+/).filter(Boolean);
+  const words = splitWords(title);
 
   if (words.length <= 1) {
     return [title];
