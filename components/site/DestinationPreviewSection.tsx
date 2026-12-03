@@ -93,7 +93,7 @@ export function DestinationPreviewSection({
 
                 <div className="mt-5 grid gap-4 sm:mt-6 lg:grid-cols-[1fr_auto] lg:items-end">
                   <div className="min-w-0">
-                    <div className="editorial-kicker">{destination.city}</div>
+                    {destination.city ? <div className="editorial-kicker">{destination.city}</div> : null}
                     <h3 className="section-title theme-text-strong mt-3 transition group-hover:text-[var(--accent)]">
                       {destination.title}
                     </h3>

@@ -17,7 +17,7 @@ export default defineType({
     defineField({
       name: "fr",
       title: "🇫🇷 URL française",
-      description: "Clique sur « Generate » pour la créer depuis le titre. Elle est ensuite verrouillée pour ne pas casser les liens (modifiable par un admin).",
+      description: "Verrouillée une fois créée, pour ne pas casser les liens déjà partagés.",
       type: "slug",
       options: { source: "title.fr" },
       readOnly: lockedOnceSetForContributors,
@@ -25,7 +25,7 @@ export default defineType({
     defineField({
       name: "en",
       title: "🇬🇧 URL anglaise",
-      description: "Idem en anglais. Laisse vide pour réutiliser l'URL française.",
+      description: "Facultatif : si vide, l'adresse française est utilisée.",
       type: "slug",
       options: { source: "title.en" },
       readOnly: lockedOnceSetForContributors,
