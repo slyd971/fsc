@@ -1,3 +1,4 @@
+import { sizeFromAssetRef } from "@/lib/helpers";
 import {
   siteData,
   destinationPages,
@@ -491,7 +492,7 @@ function mapBlockGallery(
           fallback[index]?.image ?? fallback[0]?.image ?? "/fsc-crew-1.jpg",
         ),
         alt: localize(item.alt ?? item.image?.alt, locale, "Gallery image"),
-        size: item.size ?? "landscape",
+        size: sizeFromAssetRef((item.image as { image?: { asset?: { _ref?: string } } } | undefined)?.image?.asset?._ref) ?? item.size ?? "landscape",
       })) as GalleryItem[] | undefined;
 
   return mapped?.length ? mapped : fallback;

@@ -1,3 +1,4 @@
+import { sizeFromAssetRef } from "@/lib/helpers";
 import {
   siteData,
   destinationPages,
@@ -177,7 +178,7 @@ export function mapGallery(items: CmsGalleryItem[], locale: Locale): GalleryItem
         : undefined,
       image: media.image,
       alt: localize(item.alt ?? item.image?.alt, locale, "Gallery image"),
-      size: item.size ?? "landscape",
+      size: sizeFromAssetRef((item.image as { image?: { asset?: { _ref?: string } } } | undefined)?.image?.asset?._ref) ?? item.size ?? "landscape",
     };
   });
 }

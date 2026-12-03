@@ -16,3 +16,11 @@ export function chunkArray<T>(items: T[], size: number) {
 export function splitWords(text: string) {
   return text.trim().split(/[^\S﻿]+/).filter(Boolean);
 }
+
+/** Gallery tile shape from the photo itself (Sanity asset ids end with -<width>x<height>-<ext>). */
+export function sizeFromAssetRef(ref?: string): "portrait" | "landscape" | "square" | undefined {
+  const match = ref?.match(/-(\d+)x(\d+)-\w+$/);
+  if (!match) return undefined;
+  const ratio = Number(match[1]) / Number(match[2]);
+  return ratio < 0.9 ? "portrait" : ratio > 1.1 ? "landscape" : "square";
+}

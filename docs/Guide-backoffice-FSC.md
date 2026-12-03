@@ -23,10 +23,10 @@ Connectez-vous avec le compte (Google, GitHub ou email) qui a été invité sur 
 
 1. Ouvrez un élément et modifiez les champs. Tout est enregistré automatiquement **en brouillon** : rien n'est visible sur le site.
 2. Pour voir le résultat avant de publier, ouvrez l'onglet **Aperçu en direct** (en haut du Studio). Le site s'affiche avec vos brouillons ; cliquez sur un texte ou une photo du site pour ouvrir directement le champ à modifier.
-3. Cliquez sur le bouton vert **Publish** (en bas à droite). C'est seulement à ce moment-là que le site public change.
-4. Option : la flèche à côté de Publish → **Voir sur le site** ouvre la page publique (comptez jusqu'à 1 minute de mise à jour).
+3. Cliquez sur le bouton vert **Publier** (en bas à droite). C'est seulement à ce moment-là que le site public change.
+4. Option : la flèche à côté de Publier → **Voir sur le site** ouvre la page publique (comptez jusqu'à 1 minute de mise à jour).
 
-En cas d'erreur, l'onglet **History** (horloge en haut à droite) permet de revenir à une version précédente.
+En cas d'erreur, l'**Historique** (horloge en haut à droite) permet de revenir à une version précédente.
 
 ## 4. Les champs Français / English
 
@@ -54,13 +54,13 @@ Le bouton « Réserver sur WhatsApp » de la section contact ouvre ce WhatsApp.
 
 🌍 **Trips** → bouton **+** en haut de la liste.
 
-Remplissez au minimum : **Titre**, **Image de carte**, **Description courte**, puis cliquez sur **Generate** dans **Adresse de la page (URL)**. L'URL est ensuite verrouillée pour ne jamais casser un lien déjà partagé (un administrateur peut la changer). Dans l'onglet **Réglages**, l'**Ordre d'affichage** définit la position (1 = en premier).
+Remplissez au minimum : **Titre**, **Image de carte**, **Description courte**, puis cliquez sur **Générer** dans **Adresse de la page (URL)**. L'URL est ensuite verrouillée pour ne jamais casser un lien déjà partagé (un administrateur peut la changer). Dans l'onglet **Réglages**, l'**Ordre d'affichage** définit la position (1 = en premier).
 
 ### Ajouter des photos à la galerie
 
 🖼 **Galerie photos** → **Photos par dossier** → choisissez le dossier → bouton **+**.
 
-La photo est automatiquement rangée dans ce dossier. Ajoutez un titre et une courte description de l'image (« texte alternatif ») : elle sert aux malvoyants et à Google.
+La photo est automatiquement rangée dans ce dossier. Importez-la puis décrivez-la en une phrase (« texte alternatif ») : elle sert aux malvoyants et à Google. Pas de titre à écrire, et le format (portrait, paysage, carré) est détecté tout seul.
 
 Pour importer beaucoup de photos d'un coup, demandez à l'administrateur (import en masse disponible).
 
@@ -85,7 +85,7 @@ Pour importer beaucoup de photos d'un coup, demandez à l'administrateur (import
 
 ## 6. Consignes de format (vérifiées automatiquement)
 
-Le Studio contrôle ces consignes pendant la saisie : **rouge = bloquant** (Publish impossible), **orange = conseil** (on peut publier).
+Le Studio contrôle ces consignes pendant la saisie : **rouge = bloquant** (Publier impossible), **orange = conseil** (on peut publier).
 
 ### Photos
 
@@ -123,7 +123,6 @@ Pour réduire une vidéo trop lourde sur Mac : ouvrez-la avec QuickTime, puis *F
 | Texte du hero d'un trip | 300 caractères |
 | Badge d'un trip (ex. « Complet ») | 22 caractères |
 | Citation d'un témoignage | 400 caractères |
-| Titre d'une photo de galerie | 60 caractères |
 | Titre / description Google (SEO) | 60 / 160 caractères |
 
 Le français est obligatoire ; l'anglais est fortement conseillé (sinon la version anglaise du site affiche le texte français).
@@ -139,6 +138,6 @@ Le back-office signale en rouge un lien mal formé.
 
 ## 8. Besoin d'aide ?
 
-- Un champ en rouge = une information obligatoire manque, le bouton Publish reste bloqué tant qu'elle n'est pas remplie.
+- Un champ en rouge = une information obligatoire manque, le bouton Publier reste bloqué tant qu'elle n'est pas remplie.
 - Un élément affiché « Sans titre » dans une liste = son titre français est vide.
 - Pour tout le reste (nouvelle page, nouvelle section, changement de design), contactez l'administrateur.

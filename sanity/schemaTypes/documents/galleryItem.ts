@@ -1,23 +1,21 @@
 import { ImageIcon } from "@sanity/icons";
 import { defineField, defineType } from "sanity";
-import { maxChars } from "@/sanity/lib/mediaRules";
-import { documentGroups } from "@/sanity/lib/editorial";
 
 export default defineType({
   name: "galleryItem",
   title: "Photo de galerie",
   icon: ImageIcon,
   type: "document",
-  groups: documentGroups,
   preview: {
   select: {
     title: "title.fr",
+    alt: "image.alt.fr",
     subtitle: "tag.title.fr",
     media: "image.image",
   },
-  prepare({ title, subtitle, media }) {
+  prepare({ title, alt, subtitle, media }) {
     return {
-      title: title || "Photo sans titre",
+      title: title || alt || "Photo sans description",
       subtitle: subtitle || "Tag non renseigné",
       media,
     };
@@ -26,38 +24,15 @@ export default defineType({
   fields: [
     defineField({
       name: "title",
-      title: "Titre visible",
-      description: "Petit titre affiché dans la galerie. Renseigne FR et EN.",
+      title: "Titre (ancien champ, plus affiché sur le site)",
       type: "localizedString",
-      group: "content",
-      validation: (Rule) => [
-        Rule.required().error("Ajoute un titre pour cette photo."),
-        Rule.custom(maxChars(60)).warning(),
-      ],
-    }),
-    defineField({
-      name: "tag",
-      title: "Dossier",
-      description: "Choisis le dossier de la photo. Il sert aussi de filtre sur le site.",
-      type: "reference",
-      to: [{ type: "galleryTag" }],
-      group: "content",
-      validation: (Rule) => Rule.required().error("Sélectionne un tag de galerie."),
-    }),
-    defineField({
-      name: "category",
-      title: "Catégorie héritée",
-      description: "Ancien champ conservé pour compatibilité. Le tag galerie devient la source principale.",
-      type: "localizedString",
-      group: "internal",
       hidden: true,
     }),
     defineField({
       name: "image",
-      title: "Visuel de galerie",
-      description: "1. Ouvre ce bloc. 2. Importe la photo. 3. Ajoute le texte alternatif. 4. Ajoute une légende si besoin.",
+      title: "Photo",
+      description: "Importe la photo puis décris-la en une phrase.",
       type: "mediaItem",
-      group: "media",
       validation: (Rule) => Rule.required().error("Ajoute le visuel de galerie."),
       options: {
         collapsible: false,
@@ -65,9 +40,25 @@ export default defineType({
       },
     }),
     defineField({
+      name: "tag",
+      title: "Dossier",
+      description: "Ville ou événement de la photo. Il sert aussi de filtre sur la page Galerie.",
+      type: "reference",
+      to: [{ type: "galleryTag" }],
+      validation: (Rule) => Rule.required().error("Sélectionne un tag de galerie."),
+    }),
+    defineField({
+      name: "category",
+      title: "Catégorie héritée",
+      description: "Ancien champ conservé pour compatibilité. Le tag galerie devient la source principale.",
+      type: "localizedString",
+      hidden: true,
+    }),
+    defineField({
       name: "size",
       title: "Format d’affichage",
-      description: "Choisis la forme principale de la photo dans la galerie.",
+      description: "Détecté automatiquement à partir de la photo.",
+      hidden: true,
       type: "string",
       options: {
         list: [
@@ -78,7 +69,6 @@ export default defineType({
         layout: "radio",
       },
       initialValue: "landscape",
-      group: "settings",
     }),
   ],
 });

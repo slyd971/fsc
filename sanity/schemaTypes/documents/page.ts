@@ -35,6 +35,8 @@ export default defineType({
       group: "content",
       options: {
         sortable: false,
+        // Wider edit window (960 px) so FR/EN fields sit comfortably side by side.
+        modal: { type: "dialog", width: 2 },
         disableActions: ["add", "addBefore", "addAfter", "duplicate", "copy", "remove"],
       },
       of: [

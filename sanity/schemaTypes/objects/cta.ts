@@ -1,5 +1,5 @@
 import { defineField, defineType } from "sanity";
-import { objectFieldsets, readOnlyForContributors } from "@/sanity/lib/editorial";
+import { objectFieldsets } from "@/sanity/lib/editorial";
 
 export default defineType({
   name: "cta",
@@ -28,7 +28,8 @@ export default defineType({
       options: { list: ["primary", "secondary"] },
       initialValue: "primary",
       fieldset: "internal",
-      hidden: readOnlyForContributors,
+      // Not used by the site: hidden for everyone.
+      hidden: true,
     }),
   ],
 });
