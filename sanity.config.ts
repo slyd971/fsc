@@ -4,6 +4,7 @@
  * This configuration is used to for the Sanity Studio that’s mounted on the `/app/studio/[[...tool]]/page.tsx` route
  */
 
+import {frFRLocale} from '@sanity/locale-fr-fr'
 import {visionTool} from '@sanity/vision'
 import {defineConfig} from 'sanity'
 import {presentationTool} from 'sanity/presentation'
@@ -62,6 +63,8 @@ export default defineConfig({
   tools: (prev, {currentUser}) =>
     isAdminUser(currentUser) ? prev : prev.filter((tool) => tool.name !== 'vision'),
   plugins: [
+    // Studio interface in French (buttons, menus, messages).
+    frFRLocale(),
     structureTool({structure, title: 'Contenu'}),
     // Live preview of the site inside the Studio, with click-to-edit.
     presentationTool({

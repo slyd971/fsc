@@ -76,6 +76,7 @@ export default defineType({
       description: "Les grandes séquences du trip visibles sur la page détail.",
       type: "array",
       group: "content",
+      options: { modal: { type: "dialog", width: 2 } },
       of: [
         {
           type: "object",
@@ -98,7 +99,7 @@ export default defineType({
         },
       ],
     }),
-    defineField({ name: "pricingOptions", title: "Offres / packs", type: "array", of: [{ type: "pricingOption" }], group: "content" }),
+    defineField({ name: "pricingOptions", title: "Offres / packs", type: "array", of: [{ type: "pricingOption" }], group: "content", options: { modal: { type: "dialog", width: 2 } } }),
     defineField({ name: "seo", title: "SEO", type: "seo", group: "seo" }),
   ],
 });

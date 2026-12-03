@@ -36,7 +36,7 @@ export default defineType({
       },
       validation: (Rule) => [
         Rule.required().error("Ajoute une image de couverture."),
-        Rule.custom(imageQuality()).warning(),
+        Rule.custom(imageQuality(600)).warning(),
       ],
     }),
     defineField({

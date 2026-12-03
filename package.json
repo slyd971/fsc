@@ -15,6 +15,7 @@
   },
   "dependencies": {
     "@sanity/image-url": "^1.2.0",
+    "@sanity/locale-fr-fr": "^1.2.37",
     "@sanity/vision": "^4.22.0",
     "framer-motion": "^11.18.2",
     "lucide-react": "^0.441.0",
