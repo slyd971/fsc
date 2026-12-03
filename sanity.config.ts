@@ -20,7 +20,7 @@ import {resolve} from './sanity/presentation/resolve'
 
 // Types the client should never create from the global "+" button:
 // singletons, and legacy types the site does not display.
-const HIDDEN_CREATE_TYPES = ['siteSettings', 'page', 'destination', 'event']
+const HIDDEN_CREATE_TYPES = ['siteSettings', 'page', 'destination', 'event', 'galleryItem']
 
 export default defineConfig({
   basePath: '/studio',
@@ -28,21 +28,7 @@ export default defineConfig({
   projectId,
   dataset,
   // Add and edit the content schema in the './sanity/schemaTypes' folder
-  schema: {
-    ...schema,
-    templates: (prev) => [
-      ...prev,
-      {
-        id: 'galleryItem-in-tag',
-        title: 'Photo dans ce dossier',
-        schemaType: 'galleryItem',
-        parameters: [{name: 'tagId', type: 'string'}],
-        value: ({tagId}: {tagId: string}) => ({
-          tag: {_type: 'reference', _ref: tagId},
-        }),
-      },
-    ],
-  },
+  schema,
   document: {
     actions: (prev, context) => {
       const actions = isSingletonDocumentId(context.documentId)
@@ -53,10 +39,7 @@ export default defineConfig({
     },
     newDocumentOptions: (prev, context) =>
       context.creationContext.type === 'global'
-        ? prev.filter(
-            (item) =>
-              !HIDDEN_CREATE_TYPES.includes(item.templateId) && item.templateId !== 'galleryItem-in-tag',
-          )
+        ? prev.filter((item) => !HIDDEN_CREATE_TYPES.includes(item.templateId))
         : prev,
   },
   // Vision (raw GROQ queries) is a developer tool: only admins see it.

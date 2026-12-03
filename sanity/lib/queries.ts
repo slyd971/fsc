@@ -150,6 +150,23 @@ export const galleryItemsQuery = groq`
   }
 `;
 
+/** Gallery folders and the photos dropped in them (newest upload first, see mapper). */
+export const galleryFoldersQuery = groq`
+  *[_type == "galleryTag" && count(photos) > 0] | order(_createdAt asc){
+    _id,
+    title,
+    slug,
+    "photos": photos[defined(asset)]{
+      _key,
+      alt,
+      asset,
+      hotspot,
+      crop,
+      "createdAt": asset->_createdAt
+    }
+  }
+`;
+
 // --------------------
 // PAGES
 // --------------------

@@ -10,8 +10,6 @@ import {
 } from '@sanity/icons'
 import {isAdminUser, singletonDocumentIds} from './lib/editorial'
 
-const API_VERSION = '2026-03-30'
-
 const singletonItem = (
   S: Parameters<StructureResolver>[0],
   title: string,
@@ -32,46 +30,11 @@ const singletonItem = (
 export const structure: StructureResolver = (S, context) => {
   const admin = isAdminUser(context.currentUser)
 
+  // A folder holds its photos: open it, drop the photos, publish.
   const gallerySection = S.listItem()
     .title('Galerie photos')
     .icon(ImagesIcon)
-    .child(
-      S.list()
-        .title('Galerie photos')
-        .items([
-          S.listItem()
-            .title('Toutes les photos')
-            .icon(ImagesIcon)
-            .child(
-              S.documentTypeList('galleryItem')
-                .title('Toutes les photos')
-                .defaultOrdering([{field: '_createdAt', direction: 'desc'}]),
-            ),
-          S.listItem()
-            .title('Photos par dossier')
-            .icon(FolderIcon)
-            .child(
-              S.documentTypeList('galleryTag')
-                .title('Dossiers')
-                .child((tagId) =>
-                  S.documentList()
-                    .title('Photos du dossier')
-                    .apiVersion(API_VERSION)
-                    .filter('_type == "galleryItem" && references($tagId)')
-                    .params({tagId})
-                    .initialValueTemplates([
-                      S.initialValueTemplateItem('galleryItem-in-tag', {tagId}),
-                    ]),
-                ),
-            ),
-          S.divider(),
-          S.listItem()
-            .title('Gérer les dossiers')
-            .icon(FolderIcon)
-            .child(S.documentTypeList('galleryTag').title('Dossiers de la galerie')),
-        ]),
-    )
-
+    .child(S.documentTypeList('galleryTag').title('Dossiers de la galerie'))
 
   const items = [
     singletonItem(S, "Page d'accueil", 'page', singletonDocumentIds.homePage, HomeIcon),
@@ -104,6 +67,14 @@ export const structure: StructureResolver = (S, context) => {
             .items([
               S.listItem().title('Toutes les pages').child(S.documentTypeList('page')),
               S.listItem().title('Tous les réglages site').child(S.documentTypeList('siteSettings')),
+              S.listItem()
+                .title('Anciennes fiches photo (remplacées par les dossiers)')
+                .icon(FolderIcon)
+                .child(
+                  S.documentTypeList('galleryItem')
+                    .title('Anciennes fiches photo')
+                    .defaultOrdering([{field: '_createdAt', direction: 'desc'}]),
+                ),
               S.listItem()
                 .title('Destinations (non affichées sur le site)')
                 .child(S.documentTypeList('destination')),
