@@ -58,6 +58,21 @@ export type CmsGalleryItem = {
   size?: "portrait" | "landscape" | "square";
 };
 
+/** A gallery folder (galleryTag) with its photos dropped directly in it. */
+export type CmsGalleryFolder = {
+  _id: string;
+  title?: LocalizedString | string;
+  slug?: LocalizedSlug | string;
+  photos?: Array<{
+    _key: string;
+    alt?: LocalizedString | string;
+    asset?: { _ref: string; _type: "reference" };
+    hotspot?: unknown;
+    crop?: unknown;
+    createdAt?: string;
+  }>;
+};
+
 export type CmsTrip = {
   _id: string;
   title?: LocalizedString | string;

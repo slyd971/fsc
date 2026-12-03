@@ -11,6 +11,7 @@ import { siteDataEnSeed } from "@/data/site-en-seed";
 import type { Locale } from "@/lib/i18n";
 import { urlFor } from "@/sanity/lib/image";
 import type {
+  CmsGalleryFolder,
   CmsGalleryItem,
   CmsSiteSettings,
   CmsTestimonial,
@@ -181,6 +182,50 @@ export function mapGallery(items: CmsGalleryItem[], locale: Locale): GalleryItem
       size: sizeFromAssetRef((item.image as { image?: { asset?: { _ref?: string } } } | undefined)?.image?.asset?._ref) ?? item.size ?? "landscape",
     };
   });
+}
+
+const slugify = (value: string) =>
+  value
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/(^-|-$)/g, "");
+
+/**
+ * One gallery photo per image dropped in a folder. The folder name is the
+ * filter on the gallery page; newest uploads come first.
+ */
+export function mapGalleryFolders(folders: CmsGalleryFolder[], locale: Locale): GalleryItem[] {
+  const items = folders.flatMap((folder) => {
+    const folderTitle = localize(folder.title, locale, "");
+    const tag = folderTitle
+      ? { title: folderTitle, slug: resolveSlug(folder.slug, locale, "") || slugify(folderTitle) }
+      : undefined;
+
+    return (folder.photos ?? []).map((photo, index) => ({
+      createdAt: photo.createdAt ?? "",
+      order: index,
+      item: {
+        id: photo._key,
+        title: folderTitle || "Photo",
+        tag,
+        image: urlFor(photo).width(1800).auto("format").url(),
+        alt: localize(
+          photo.alt,
+          locale,
+          locale === "en"
+            ? `French Soca Crew photo${folderTitle ? ` – ${folderTitle}` : ""}`
+            : `Photo French Soca Crew${folderTitle ? ` – ${folderTitle}` : ""}`,
+        ),
+        size: sizeFromAssetRef(photo.asset?._ref) ?? "landscape",
+      } satisfies GalleryItem,
+    }));
+  });
+
+  return items
+    .sort((a, b) => (a.createdAt === b.createdAt ? a.order - b.order : a.createdAt < b.createdAt ? 1 : -1))
+    .map(({ item }) => item);
 }
 
 export function mapSiteSettings(settings: CmsSiteSettings | null, locale: Locale) {

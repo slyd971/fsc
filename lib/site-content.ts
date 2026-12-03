@@ -17,12 +17,14 @@ import { urlFor } from "@/sanity/lib/image";
 import { sanityFetch } from "@/sanity/lib/live";
 import {
   mapGallery,
+  mapGalleryFolders,
   mapSiteSettings,
   mapTestimonials,
   mapTripPage,
   mapTripPreview,
 } from "@/sanity/lib/mappers";
 import {
+  galleryFoldersQuery,
   galleryItemsQuery,
   pageByIdQuery,
   siteSettingsQuery,
@@ -31,6 +33,7 @@ import {
   tripsQuery,
 } from "@/sanity/lib/queries";
 import type {
+  CmsGalleryFolder,
   CmsGalleryItem,
   CmsSiteSettings,
   CmsTestimonial,
@@ -537,13 +540,19 @@ export async function getTestimonials(locale: Locale = defaultLocale): Promise<T
   return testimonials?.length ? mapTestimonials(testimonials, locale) : fallbackTestimonials(locale);
 }
 
+/**
+ * Gallery photos come from the folders (photos dropped directly in a folder).
+ * The old one-photo-per-entry list is only read while no folder has photos.
+ */
 export async function getGalleryItems(locale: Locale = defaultLocale): Promise<GalleryItem[]> {
-  const items = await safeFetch<CmsGalleryItem[]>(
-    galleryItemsQuery,
-    { locale },
-    ["gallery", `gallery:${locale}`],
-  );
+  const tags = ["gallery", `gallery:${locale}`];
+  const folders = await safeFetch<CmsGalleryFolder[]>(galleryFoldersQuery, { locale }, tags);
+  const fromFolders = folders?.length ? mapGalleryFolders(folders, locale) : [];
+  if (fromFolders.length) {
+    return uniqueByImage(fromFolders);
+  }
 
+  const items = await safeFetch<CmsGalleryItem[]>(galleryItemsQuery, { locale }, tags);
   return uniqueByImage(items?.length ? mapGallery(items, locale) : fallbackGallery(locale));
 }
 

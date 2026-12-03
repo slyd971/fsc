@@ -12,11 +12,10 @@ Connectez-vous avec le compte (Google, GitHub ou email) qui a été invité sur 
 
 | Menu | Ce que ça modifie sur le site |
 |---|---|
-| 🏠 **Page d'accueil** | Toutes les sections de l'accueil : bandeau d'ouverture, à propos, vidéos, trips, galerie, témoignages, contact |
+| 🏠 **Page d'accueil** | Le bandeau d'ouverture (photo, phrase d'accroche, chiffres), le texte et la photo « À propos », les vidéos |
 | 🌍 **Trips** | Les voyages : carte dans la liste, page détail, moments, packs et prix |
-| 🖼 **Galerie photos** | Les photos, rangées par dossier (London, Rotterdam…) |
+| 🖼 **Galerie photos** | Les dossiers de photos (London, Rotterdam…) : on y glisse les photos |
 | 💬 **Témoignages** | Les avis des voyageurs |
-| 📄 **Textes des pages** | L'introduction des pages « Trips » et « Galerie » |
 | ⚙️ **Réglages du site** | Coordonnées (WhatsApp, email, Instagram), menu du haut, réseaux sociaux |
 
 ## 3. La règle d'or : modifier → prévisualiser → Publier
@@ -58,22 +57,28 @@ Remplissez au minimum : **Titre**, **Image de carte**, **Description courte**, p
 
 ### Ajouter des photos à la galerie
 
-🖼 **Galerie photos** → **Photos par dossier** → choisissez le dossier → bouton **+**.
+🖼 **Galerie photos** → ouvrez le dossier (ex. London).
 
-La photo est automatiquement rangée dans ce dossier. Importez-la puis décrivez-la en une phrase (« texte alternatif ») : elle sert aux malvoyants et à Google. Pas de titre à écrire, et le format (portrait, paysage, carré) est détecté tout seul.
+1. **Glissez les photos** depuis votre ordinateur sur la zone **Photos**, plusieurs d'un coup (ou cliquez sur **Importer** depuis le téléphone).
+2. Cliquez sur **Publier**.
 
-Pour importer beaucoup de photos d'un coup, demandez à l'administrateur (import en masse disponible).
+C'est tout : aucun champ à remplir. Le format (portrait, paysage, carré) est détecté tout seul et les photos les plus récentes s'affichent en premier sur le site. Facultatif : cliquez sur une photo pour ajouter une description (sinon le site écrit « Photo French Soca Crew – London »), ou choisir le point focal.
+
+- **Changer l'ordre** : glissez une photo à une autre place dans la grille.
+- **Retirer une photo** : cliquez sur ⋯ sous la photo → **Supprimer**, puis **Publier**.
+- **Nouveau dossier** (nouvelle ville ou événement) : bouton **+** en haut de la liste, donnez-lui un nom, glissez les photos, **Publier**. Le nom devient un filtre sur la page Galerie ; un dossier vide n'apparaît pas sur le site.
 
 ### Ajouter un témoignage
 
 💬 **Témoignages** → **+**. Renseignez le prénom (ex. « Camille R. ») et la citation. Cochez **Mettre en avant** pour qu'il s'affiche en premier.
 
-### Modifier une section de l'accueil
+### Modifier l'accueil
 
 🏠 **Page d'accueil** → **Sections de la page** → cliquez sur la section.
 
-- Les sections sont fixes : on modifie leurs textes, photos et vidéos, mais on ne peut ni en ajouter, ni en supprimer, ni les déplacer (pour ne pas casser la mise en page).
-- Dans les sections Trips, Galerie et Témoignages, **laissez la liste vide** pour afficher automatiquement tous les trips, les photos les plus récentes et tous les témoignages. Remplissez-la seulement pour choisir une sélection précise.
+- On y modifie la photo, la phrase d'accroche et les chiffres du bandeau d'ouverture, le texte et la photo « À propos », et les vidéos.
+- Les titres de sections et les boutons sont fixes (ils font partie de la mise en page).
+- Les trips, les photos et les témoignages de l'accueil s'affichent automatiquement depuis 🌍 **Trips**, 🖼 **Galerie photos** et 💬 **Témoignages**.
 
 ### Ajouter une vidéo
 
@@ -93,7 +98,7 @@ Le Studio contrôle ces consignes pendant la saisie : **rouge = bloquant** (Publ
 |---|---|
 | JPG, PNG ou WebP | Les autres formats sont refusés à l'import |
 | 2000 px de large idéalement | 🟠 si moins de 1200 px (photo floue) |
-| Description de la photo (texte alternatif) en français | 🔴 si vide · 🟠 au-delà de 125 caractères |
+| Description de la photo (texte alternatif) | Facultative dans la galerie ; 🔴 si vide pour les autres photos · 🟠 au-delà de 125 caractères |
 | Inutile de compresser | Le site redimensionne et optimise tout seul |
 
 - **iPhone** : les photos HEIC sont refusées. Partagez-les en JPG, ou réglez *Réglages › Appareil photo › Formats › Le plus compatible*.
