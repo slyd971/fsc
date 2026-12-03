@@ -2,7 +2,6 @@ import type {StructureResolver} from 'sanity/structure'
 import {
   CogIcon,
   CommentIcon,
-  DocumentsIcon,
   EarthGlobeIcon,
   FolderIcon,
   HomeIcon,
@@ -73,17 +72,6 @@ export const structure: StructureResolver = (S, context) => {
         ]),
     )
 
-  const pagesSection = S.listItem()
-    .title('Textes des pages')
-    .icon(DocumentsIcon)
-    .child(
-      S.list()
-        .title('Textes des pages')
-        .items([
-          singletonItem(S, 'Intro de la page Trips', 'page', singletonDocumentIds.tripsPage, DocumentsIcon),
-          singletonItem(S, 'Intro de la page Galerie', 'page', singletonDocumentIds.galleryPage, DocumentsIcon),
-        ]),
-    )
 
   const items = [
     singletonItem(S, "Page d'accueil", 'page', singletonDocumentIds.homePage, HomeIcon),
@@ -100,7 +88,6 @@ export const structure: StructureResolver = (S, context) => {
       .title('Témoignages')
       .icon(CommentIcon)
       .child(S.documentTypeList('testimonial').title('Témoignages')),
-    pagesSection,
     S.divider(),
     singletonItem(S, 'Réglages du site (contacts, menu)', 'siteSettings', singletonDocumentIds.siteSettings, CogIcon),
   ]

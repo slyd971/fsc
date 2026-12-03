@@ -116,11 +116,11 @@ export const siteData = {
     eyebrow: "Association française dédiée aux voyages carnaval et aux expériences soca",
     title: "French Soca Crew",
     subtitle:
-      "Nous imaginons des voyages de groupe premium, des expériences événementielles et des moments culturels portés par la soca, l’esprit carnaval et l’énergie de la communauté caribéenne.",
+      "On organise des voyages en groupe pour vivre les carnavals caribéens d'Europe : Londres, Rotterdam, et d'autres à venir. Toi, tu profites ; on s'occupe du reste.",
     primaryCta: { label: "Découvrir nos trips", href: "/trips" },
     secondaryCta: { label: "Nous contacter", href: "/#contact" },
     stats: [
-      { value: "10+", label: "Années d'expérience", icon: "sparkles" },
+      { value: "11+", label: "Années d'expérience", icon: "sparkles" },
       { value: "25+", label: "Roads", icon: "map" },
       { value: "12+", label: "Jouvert", icon: "sunrise" },
       { value: "500L+", label: "De rhum partagé", icon: "glass" },
@@ -133,12 +133,12 @@ export const siteData = {
 
   about: {
     eyebrow: "À propos",
-    title: "Pensé pour la road.",
+    title: "Qui on est.",
     intro:
-      "French Soca Crew réunit logistique de voyage, direction culturelle et vraie énergie de communauté. Nous organisons des voyages carnaval, des escapades de groupe et des expériences centrées sur la musique qui rendent chaque destination accueillante, premium et inoubliable.",
+      "French Soca Crew est une association française qui emmène des groupes dans les grands carnavals caribéens d'Europe.",
     paragraphs: [
-      "Du premier message de préparation au dernier recap après la fête, l’expérience est pensée avec chaleur, précision et rythme. Nous ne faisons pas que déplacer des voyageurs d’une ville à une autre. Nous avançons en crew.",
-      "Chaque trip est imaginé comme une atmosphère complète : l’énergie de la destination, les événements clés, les moments sociaux, l’accompagnement sur place et la sensation de faire partie de quelque chose de plus grand qu’une simple réservation.",
+      "On s'occupe de l'organisation : hébergement, programme du week-end, points de rendez-vous, soirées. Sur place, quelqu'un du crew est toujours joignable.",
+      "On part ensemble, on fait la road ensemble, et on rentre avec des souvenirs en commun.",
     ],
     highlights: [
       {

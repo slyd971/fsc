@@ -17,10 +17,10 @@ export default defineType({
     }),
   },
   fields: [
-    defineField({ name: "eyebrow", title: "Sur-titre", type: "localizedString", fieldset: "content" }),
-    defineField({ name: "title", title: "Titre", type: "localizedString", fieldset: "content", validation: (Rule) => Rule.custom(maxChars(40)).warning() }),
-    defineField({ name: "body", title: "Texte", type: "localizedText", fieldset: "content" }),
+    defineField({ name: "eyebrow", title: "Sur-titre", type: "localizedString", fieldset: "content", hidden: true }),
+    defineField({ name: "title", title: "Titre", type: "localizedString", fieldset: "content", validation: (Rule) => Rule.custom(maxChars(40)).warning(), hidden: true }),
+    defineField({ name: "body", title: "Texte", type: "localizedText", fieldset: "content", hidden: true }),
     defineField({ name: "items", title: "Vidéos", description: "Affichées côte à côte, dans cet ordre (glisse-dépose pour le changer). 3 vidéos verticales donnent le meilleur rendu.", type: "array", of: [{ type: "videoMediaItem" }], fieldset: "media" }),
-    defineField({ name: "cta", title: "Bouton", type: "cta", fieldset: "content" }),
+    defineField({ name: "cta", title: "Bouton", type: "cta", fieldset: "content", hidden: true }),
   ],
 });
