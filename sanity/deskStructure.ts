@@ -1,5 +1,6 @@
 import type {StructureResolver} from 'sanity/structure'
 import {
+  AddCircleIcon,
   CogIcon,
   CommentIcon,
   EarthGlobeIcon,
@@ -9,6 +10,7 @@ import {
   WrenchIcon,
 } from '@sanity/icons'
 import {isAdminUser, singletonDocumentIds} from './lib/editorial'
+import StudioHome from './components/StudioHome'
 
 const singletonItem = (
   S: Parameters<StructureResolver>[0],
@@ -37,6 +39,13 @@ export const structure: StructureResolver = (S, context) => {
     .child(S.documentTypeList('galleryTag').title('Dossiers de la galerie'))
 
   const items = [
+    // Every "add" action in one place, with where the edit / delete buttons are.
+    S.listItem()
+      .title('Ajouter du contenu')
+      .id('ajouter')
+      .icon(AddCircleIcon)
+      .child(S.component(StudioHome).id('ajouter').title('Ajouter du contenu')),
+    S.divider(),
     singletonItem(S, "Page d'accueil", 'page', singletonDocumentIds.homePage, HomeIcon),
     S.listItem()
       .title('Trips')

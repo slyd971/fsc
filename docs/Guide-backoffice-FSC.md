@@ -12,6 +12,7 @@ Connectez-vous avec le compte (Google, GitHub ou email) qui a été invité sur 
 
 | Menu | Ce que ça modifie sur le site |
 |---|---|
+| ➕ **Ajouter du contenu** | Le point de départ : un bouton pour chaque ajout (photos dans un dossier, trip, témoignage) et le rappel de l'emplacement des boutons |
 | 🏠 **Page d'accueil** | Le bandeau d'ouverture (photo, phrase d'accroche, chiffres), le texte et la photo « À propos », les vidéos |
 | 🌍 **Trips** | Les voyages : carte dans la liste, page détail, moments, packs et prix |
 | 🖼 **Galerie photos** | Les dossiers de photos (London, Rotterdam…) : on y glisse les photos |
@@ -74,7 +75,14 @@ C'est tout : aucun champ à remplir. Le format (portrait, paysage, carré) est d
 
 ### Ajouter un témoignage
 
-💬 **Témoignages** → **+**. Renseignez le prénom (ex. « Camille R. ») et la citation. Cochez **Mettre en avant** pour qu'il s'affiche en premier.
+➕ **Ajouter du contenu** → **Ajouter un témoignage** (ou 💬 **Témoignages** → **+**). Renseignez le prénom (ex. « Camille R. ») et la citation : c'est tout ce qui est obligatoire. L'anglais, le profil et le trip sont facultatifs. Cochez **Mettre en avant** pour qu'il s'affiche en premier, puis **Publier**.
+
+### Où sont les boutons (partout pareil)
+
+- **Ajouter** : ➕ **Ajouter du contenu**, ou le bouton **+** en haut de chaque liste.
+- **Modifier** : cliquez sur l'élément dans la liste, modifiez, puis **Publier** (en bas à droite).
+- **Supprimer** : ouvrez l'élément, petite flèche à droite de **Publier** → **Supprimer**.
+- **Dans une liste** (photos d'un dossier, programme d'un trip, packs) : **Ajouter un élément** en bas de la liste ; pour retirer un élément, ses **⋯** → **Supprimer** ; glissez un élément pour changer l'ordre.
 
 ### Modifier l'accueil
 
