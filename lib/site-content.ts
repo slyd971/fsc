@@ -1,3 +1,4 @@
+import { sectionCopy } from "@/data/section-copy";
 import { sizeFromAssetRef } from "@/lib/helpers";
 import {
   siteData,
@@ -432,92 +433,6 @@ function resolveVideoUrl(
   return media?.videoFile?.asset?.url ?? media?.videoUrl ?? undefined;
 }
 
-function mapBlockTrips(
-  items: CmsPageBlock["items"] | undefined,
-  locale: Locale,
-  fallback: DestinationPreview[],
-): DestinationPreview[] {
-  const mapped =
-    items
-      ?.filter((item) => item?._type === "trip")
-      .map((item) => {
-        const slug = item.slug?.[locale]?.current ?? item.slug?.fr?.current ?? item.slug?.en?.current;
-
-        if (!slug) {
-          return null;
-        }
-
-        return {
-          slug: slug as DestinationPreview["slug"],
-          city: localize(item.city, locale, "Destination"),
-          title: localize(item.title, locale, "Destination"),
-          eyebrow: localize(item.eyebrow, locale, ""),
-          description: localize(item.description, locale, ""),
-          image: resolveMediaUrl(
-            item.image,
-            fallback.find((entry) => entry.slug === slug)?.image ?? "/fsc-crew-1.jpg",
-          ),
-          imageAlt: localize(item.image?.alt, locale, "Trip image"),
-          badge: localize(item.badge, locale, ""),
-        };
-      })
-      .filter(Boolean) as DestinationPreview[] | undefined;
-
-  return mapped?.length ? mapped : fallback;
-}
-
-function mapBlockGallery(
-  items: CmsPageBlock["items"] | undefined,
-  locale: Locale,
-  fallback: GalleryItem[],
-): GalleryItem[] {
-  const mapped =
-    items
-      ?.filter((item) => item?._type === "galleryItem")
-      .map((item, index) => ({
-        id: item._id ?? `gallery-${index}`,
-        title: localize(item.title, locale, "Gallery item"),
-        tag: item.tag
-          ? {
-              title: localize(item.tag.title, locale, "Parties"),
-              slug:
-                item.tag.slug?.[locale]?.current ??
-                item.tag.slug?.fr?.current ??
-                item.tag.slug?.en?.current ??
-                "parties",
-            }
-          : undefined,
-        image: resolveMediaUrl(
-          item.image,
-          fallback[index]?.image ?? fallback[0]?.image ?? "/fsc-crew-1.jpg",
-        ),
-        alt: localize(item.alt ?? item.image?.alt, locale, "Gallery image"),
-        size: sizeFromAssetRef((item.image as { image?: { asset?: { _ref?: string } } } | undefined)?.image?.asset?._ref) ?? item.size ?? "landscape",
-      })) as GalleryItem[] | undefined;
-
-  return mapped?.length ? mapped : fallback;
-}
-
-function mapBlockTestimonials(
-  items: CmsPageBlock["items"] | undefined,
-  locale: Locale,
-  fallback: Testimonial[],
-): Testimonial[] {
-  const mapped =
-    items
-      ?.filter((item) => item?._type === "testimonial")
-      .map((item) => ({
-        name: localize(item.name, locale, "Crew member"),
-        role: localize(item.role, locale, ""),
-        quote: localize(item.quote, locale, ""),
-        city: localize(item.city, locale, ""),
-        moment: localize(item.moment, locale, ""),
-        accent: localize(item.accent, locale, ""),
-      })) as Testimonial[] | undefined;
-
-  return mapped?.length ? mapped : fallback;
-}
-
 // Values used for logic (links, icons, layout options, URLs) must stay exact:
 // draft preview adds invisible edit markers to strings, so strip them here.
 const TECHNICAL_KEYS = new Set(["href", "icon", "size", "variant", "current", "imageUrl", "videoUrl", "format", "_type", "_id"]);
@@ -645,8 +560,9 @@ function uniqueByImage(items: GalleryItem[]) {
 
 export async function getHomePageContent(locale: Locale = defaultLocale): Promise<HomePageContent> {
   const fallback = fallbackHome(locale);
-  // Sections left empty in the Studio show the full collections (all trips,
-  // latest photos, all testimonials), exactly like the dedicated pages.
+  const copy = sectionCopy[locale];
+  // Trips, photos and testimonials always come from their own lists in the
+  // Studio (all trips, latest photos, all testimonials), like the dedicated pages.
   const [page, trips, galleryItems, testimonials, shell] = await Promise.all([
     safeFetch<CmsPage>(
       pageByIdQuery,
@@ -658,66 +574,36 @@ export async function getHomePageContent(locale: Locale = defaultLocale): Promis
     getTestimonials(locale),
     getSiteShell(locale),
   ]);
-  // Contact channels come from "Réglages du site" so the contact section,
-  // its WhatsApp button and the form all follow what the client edits there.
-  const whatsappHref = shell.contact.methods.find((method) => method.href.includes("wa.me"))?.href;
-  fallback.contact.methods = shell.contact.methods as typeof fallback.contact.methods;
-  if (fallback.contact.primaryCta && whatsappHref) {
-    fallback.contact.primaryCta = { ...fallback.contact.primaryCta, href: whatsappHref };
-  }
-  fallback.destinations.items = trips;
-  fallback.gallery.items = galleryItems;
-  fallback.testimonials.items = testimonials;
+  // Contact channels come from "Réglages du site".
+  const whatsappHref =
+    shell.contact.methods.find((method) => method.href.includes("wa.me"))?.href ??
+    fallback.contact.primaryCta?.href ??
+    "/#contact";
 
-  if (!page?.blocks?.length) {
-    return fallback;
-  }
-
+  // Only the hero (photo, tagline, figures), the "About" text and photo and
+  // the videos are edited in the Studio. Section titles and buttons are fixed
+  // in data/section-copy.ts.
   const heroBlock = getBlock(page, "heroBlock");
   const aboutBlock = getBlock(page, "introBlock");
   const videoBlock = getBlock(page, "videoBlock");
-  const destinationsBlock = getBlock(page, "destinationsBlock");
-  const galleryBlock = getBlock(page, "galleryBlock");
-  const testimonialsBlock = getBlock(page, "testimonialsBlock");
-  const contactBlock = getBlock(page, "contactBlock");
 
-  const aboutParagraphs = splitParagraphs(
-    localize(
-      aboutBlock?.body,
-      locale,
-      [fallback.about.intro, ...fallback.about.paragraphs].join("\n\n"),
-    ),
+  const [aboutIntro, ...aboutRest] = splitParagraphs(
+    localize(aboutBlock?.body, locale, [fallback.about.intro, ...fallback.about.paragraphs].join("\n\n")),
     fallback.about.paragraphs,
   );
-
-  const [aboutIntro, ...aboutRest] = aboutParagraphs;
 
   return {
     hero: {
       ...fallback.hero,
-      eyebrow: localize(heroBlock?.eyebrow, locale, fallback.hero.eyebrow),
-      title: localize(heroBlock?.title, locale, fallback.hero.title),
+      eyebrow: copy.hero.eyebrow,
+      title: copy.hero.title,
+      microLabel: "",
+      chorusItems: copy.hero.chorusItems,
+      primaryCta: copy.hero.primaryCta,
+      secondaryCta: copy.hero.secondaryCta,
       subtitle: localize(heroBlock?.body, locale, fallback.hero.subtitle),
-      microLabel: localize(
-        heroBlock?.microLabel,
-        locale,
-        fallback.hero.microLabel ?? "",
-      ),
-      backgroundWord: localize(
-        heroBlock?.backgroundWord,
-        locale,
-        fallback.hero.backgroundWord ?? "ROAD",
-      ),
       image: resolveMediaUrl(heroBlock?.media, fallback.hero.image),
       imageAlt: localize(heroBlock?.media?.alt, locale, fallback.hero.imageAlt),
-      primaryCta: {
-        label: localize(heroBlock?.primaryCta?.label, locale, fallback.hero.primaryCta.label),
-        href: heroBlock?.primaryCta?.href ?? fallback.hero.primaryCta.href,
-      },
-      secondaryCta: {
-        label: localize(heroBlock?.secondaryCta?.label, locale, fallback.hero.secondaryCta.label),
-        href: heroBlock?.secondaryCta?.href ?? fallback.hero.secondaryCta.href,
-      },
       stats:
         heroBlock?.stats?.length
           ? heroBlock.stats.map((stat, index) => ({
@@ -728,48 +614,28 @@ export async function getHomePageContent(locale: Locale = defaultLocale): Promis
                 "sparkles") as typeof fallback.hero.stats[number]["icon"],
             }))
           : fallback.hero.stats,
-      chorusItems:
-        heroBlock?.chorusItems?.length
-          ? heroBlock.chorusItems.map((item, index) =>
-              localize(item, locale, fallback.hero.chorusItems?.[index] ?? `Item ${index + 1}`),
-            )
-          : fallback.hero.chorusItems,
     },
 
     about: {
       ...fallback.about,
-      eyebrow: localize(aboutBlock?.eyebrow, locale, fallback.about.eyebrow),
-      title: localize(aboutBlock?.title, locale, fallback.about.title),
+      eyebrow: copy.about.eyebrow,
+      title: copy.about.title,
       intro: aboutIntro ?? fallback.about.intro,
       paragraphs: aboutRest.length ? aboutRest : fallback.about.paragraphs,
-      mediaNote: localize(aboutBlock?.mediaNote, locale, fallback.about.mediaNote ?? ""),
-      sideKicker: localize(aboutBlock?.sideKicker, locale, fallback.about.sideKicker ?? ""),
-      sideTitle: localize(aboutBlock?.sideTitle, locale, fallback.about.sideTitle ?? ""),
       image: resolveMediaUrl(aboutBlock?.media, fallback.about.image ?? "/London/nhc1.jpg"),
-      imageAlt: localize(
-        aboutBlock?.media?.alt,
-        locale,
-        fallback.about.imageAlt ??
-          (locale === "en" ? "French Soca Crew group moment" : "Moment de groupe French Soca Crew"),
-      ),
+      imageAlt: localize(aboutBlock?.media?.alt, locale, fallback.about.imageAlt ?? ""),
     },
 
     video: {
       ...fallback.video,
-      eyebrow: localize(videoBlock?.eyebrow, locale, fallback.video.eyebrow),
-      title: localize(videoBlock?.title, locale, fallback.video.title),
-      description: localize(videoBlock?.body, locale, fallback.video.description),
-      cta: {
-        label: localize(videoBlock?.cta?.label, locale, fallback.video.cta.label),
-        href: videoBlock?.cta?.href ?? fallback.video.cta.href,
-      },
+      ...copy.video,
       videos:
         videoBlock?.items?.length
           ? videoBlock.items.map((item, index) => ({
               title: localize(
                 item.caption ?? item.alt,
                 locale,
-                fallback.video.videos[index]?.title ?? `Reel ${index + 1}`,
+                fallback.video.videos[index]?.title ?? `Video ${index + 1}`,
               ),
               poster: resolveMediaUrl(
                 item,
@@ -783,129 +649,30 @@ export async function getHomePageContent(locale: Locale = defaultLocale): Promis
           : fallback.video.videos,
     },
 
-    destinations: {
-      eyebrow: localize(destinationsBlock?.eyebrow, locale, fallback.destinations.eyebrow),
-      title: localize(destinationsBlock?.title, locale, fallback.destinations.title),
-      description: localize(destinationsBlock?.body, locale, fallback.destinations.description),
-      cta: {
-        label: localize(destinationsBlock?.cta?.label, locale, fallback.destinations.cta.label),
-        href: destinationsBlock?.cta?.href ?? fallback.destinations.cta.href,
-      },
-      items: mapBlockTrips(destinationsBlock?.items, locale, fallback.destinations.items ?? []),
-    },
-
-    gallery: {
-      eyebrow: localize(galleryBlock?.eyebrow, locale, fallback.gallery.eyebrow),
-      title: localize(galleryBlock?.title, locale, fallback.gallery.title),
-      description: localize(galleryBlock?.body, locale, fallback.gallery.description),
-      cta: {
-        label: localize(galleryBlock?.cta?.label, locale, fallback.gallery.cta.label),
-        href: galleryBlock?.cta?.href ?? fallback.gallery.cta.href,
-      },
-      items: mapBlockGallery(galleryBlock?.items, locale, fallback.gallery.items ?? []),
-    },
+    destinations: { ...copy.destinations, items: trips },
+    gallery: { ...copy.gallery, items: galleryItems },
+    testimonials: { ...copy.testimonials, backgroundWord: "", items: testimonials },
 
     contact: {
       ...fallback.contact,
-      eyebrow: localize(contactBlock?.eyebrow, locale, fallback.contact.eyebrow ?? ""),
-      title: localize(contactBlock?.title, locale, fallback.contact.title),
-      description: localize(contactBlock?.body, locale, fallback.contact.description),
-      backgroundWord: localize(
-        contactBlock?.backgroundWord,
-        locale,
-        fallback.contact.backgroundWord ?? "Join",
-      ),
-      primaryCta: {
-        label: localize(contactBlock?.primaryCta?.label, locale, fallback.contact.primaryCta?.label ?? ""),
-        href: contactBlock?.primaryCta?.href ?? fallback.contact.primaryCta?.href ?? "/#contact",
-      },
-      secondaryCta: {
-        label: localize(contactBlock?.secondaryCta?.label, locale, fallback.contact.secondaryCta?.label ?? ""),
-        href: contactBlock?.secondaryCta?.href ?? fallback.contact.secondaryCta?.href ?? "/trips",
-      },
-    },
-
-    testimonials: {
-      eyebrow: localize(testimonialsBlock?.eyebrow, locale, fallback.testimonials.eyebrow ?? ""),
-      title: localize(testimonialsBlock?.title, locale, fallback.testimonials.title ?? ""),
-      description: localize(
-        testimonialsBlock?.body,
-        locale,
-        fallback.testimonials.description ?? "",
-      ),
-      backgroundWord: localize(
-        testimonialsBlock?.backgroundWord,
-        locale,
-        fallback.testimonials.backgroundWord ?? "FSC",
-      ),
-      items: mapBlockTestimonials(
-        testimonialsBlock?.items,
-        locale,
-        fallback.testimonials.items ?? [],
-      ),
+      methods: shell.contact.methods as typeof fallback.contact.methods,
+      eyebrow: copy.contact.eyebrow,
+      title: copy.contact.title,
+      description: copy.contact.description,
+      primaryCta: { label: copy.contact.primaryCtaLabel, href: whatsappHref },
+      secondaryCta: copy.contact.secondaryCta,
     },
   };
 }
 
+/**
+ * The Trips and Gallery page intros are fixed in their page files, and their
+ * lists come from the trips and photos in the Studio: nothing to read here.
+ * Kept so the pages keep the same shape.
+ */
 export async function getListingPageContent(
-  slug: "trips" | "gallery",
-  locale: Locale = defaultLocale,
+  _slug: "trips" | "gallery",
+  _locale: Locale = defaultLocale,
 ): Promise<ListingPageContent | null> {
-  const pageId = slug === "trips" ? "page.trips" : "page.gallery";
-  const page = await safeFetch<CmsPage>(
-    pageByIdQuery,
-    { id: pageId, locale },
-    ["page", `page:${slug}`, `page:${slug}:${locale}`],
-  );
-
-  if (!page?.blocks?.length) {
-    return null;
-  }
-
-  const introBlock = getBlock(page, "introBlock");
-  const destinationsBlock = getBlock(page, "destinationsBlock");
-  const galleryBlock = getBlock(page, "galleryBlock");
-
-  const fallbackIntro =
-    slug === "trips"
-      ? {
-          eyebrow: locale === "en" ? siteDataEnSeed.tripsPage.eyebrow : siteData.tripsPage.eyebrow,
-          title: locale === "en" ? siteDataEnSeed.tripsPage.title : siteData.tripsPage.title,
-          description:
-            locale === "en"
-              ? siteDataEnSeed.tripsPage.description
-              : siteData.tripsPage.description,
-        }
-      : {
-          eyebrow: locale === "en" ? "Gallery" : "Galerie",
-          title: locale === "en" ? siteDataEnSeed.gallery.heroTitle : siteData.gallery.heroTitle,
-          description:
-            locale === "en"
-              ? siteDataEnSeed.gallery.heroDescription
-              : siteData.gallery.heroDescription,
-        };
-
-  return {
-    intro: {
-      eyebrow: localize(introBlock?.eyebrow, locale, fallbackIntro.eyebrow),
-      title: localize(introBlock?.title, locale, fallbackIntro.title),
-      description: localize(introBlock?.body, locale, fallbackIntro.description),
-    },
-    destinations: destinationsBlock
-      ? {
-          eyebrow: localize(destinationsBlock.eyebrow, locale, fallbackIntro.eyebrow),
-          title: localize(destinationsBlock.title, locale, fallbackIntro.title),
-          description: localize(destinationsBlock.body, locale, fallbackIntro.description),
-          items: mapBlockTrips(destinationsBlock.items, locale, fallbackTrips(locale)),
-        }
-      : undefined,
-    gallery: galleryBlock
-      ? {
-          eyebrow: localize(galleryBlock.eyebrow, locale, fallbackIntro.eyebrow),
-          title: localize(galleryBlock.title, locale, fallbackIntro.title),
-          description: localize(galleryBlock.body, locale, fallbackIntro.description),
-          items: mapBlockGallery(galleryBlock.items, locale, fallbackGallery(locale)),
-        }
-      : undefined,
-  };
+  return null;
 }

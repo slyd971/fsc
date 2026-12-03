@@ -16,7 +16,7 @@ export default defineType({
     }),
   },
   fields: [
-    defineField({ name: "title", title: "Titre de la page", type: "localizedString", group: "content" }),
+    defineField({ name: "title", title: "Titre de la page", type: "localizedString", group: "settings" }),
     defineField({
       name: "slug",
       title: "Slug",
@@ -30,7 +30,7 @@ export default defineType({
       name: "blocks",
       title: "Sections de la page",
       description:
-        "Clique sur une section pour modifier ses textes et photos. Les sections sont fixes (pas d'ajout, de suppression ni de déplacement) pour ne pas casser la mise en page.",
+        "Ce qui se modifie ici : la photo, l'accroche et les chiffres du hero, le texte et la photo « À propos », et les vidéos. Les trips, les photos de la galerie et les témoignages s'affichent automatiquement depuis leurs menus. Les titres des sections sont fixes.",
       type: "array",
       group: "content",
       options: {

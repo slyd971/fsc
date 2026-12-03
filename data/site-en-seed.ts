@@ -32,11 +32,11 @@ export const siteDataEnSeed = {
     eyebrow: "French association for carnival travel and Soca experiences",
     title: "French Soca Crew",
     subtitle:
-      "We design premium group trips, event experiences and cultural moments around Soca, carnival spirit and Caribbean community energy.",
+      "We organise group trips to Europe's Caribbean carnivals: London, Rotterdam and more to come. You enjoy it, we handle the rest.",
     primaryCta: { label: "Discover our trips", href: "/trips" },
     secondaryCta: { label: "Contact us", href: "/#contact" },
     stats: [
-      { value: "10+", label: "Years of experience", icon: "sparkles" },
+      { value: "11+", label: "Years of experience", icon: "sparkles" },
       { value: "25+", label: "Roads", icon: "map" },
       { value: "12+", label: "Jouvert", icon: "sunrise" },
       { value: "500L+", label: "Rum shared", icon: "glass" },
@@ -48,12 +48,12 @@ export const siteDataEnSeed = {
   },
   about: {
     eyebrow: "About us",
-    title: "Built for the road.",
+    title: "Who we are.",
     intro:
-      "French Soca Crew brings together travel logistics, cultural curation and real community energy. We organize carnival journeys, group escapes and music-centered experiences that make every destination feel welcoming, elevated and unforgettable.",
+      "French Soca Crew is a French association that takes groups to Europe's big Caribbean carnivals.",
     paragraphs: [
-      "From the first planning message to the last post-party recap, the experience is shaped with warmth, detail and rhythm. We do not just move people from one city to another. We move as a crew.",
-      "Each trip is imagined as a full atmosphere: destination energy, key events, social moments, support on the ground and the feeling of being part of something bigger than a simple booking.",
+      "We handle the planning: accommodation, the weekend programme, meeting points, nights out. On site, someone from the crew is always reachable.",
+      "We travel together, do the road together, and come home with shared memories.",
     ],
     highlights: [
       {
