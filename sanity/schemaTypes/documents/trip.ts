@@ -1,14 +1,31 @@
 import { EarthGlobeIcon } from "@sanity/icons";
 import { defineField, defineType } from "sanity";
 import { maxChars } from "@/sanity/lib/mediaRules";
-import { documentGroups } from "@/sanity/lib/editorial";
 
 export default defineType({
   name: "trip",
   title: "Trip",
   icon: EarthGlobeIcon,
   type: "document",
-  groups: documentGroups,
+  // One page, no tabs: the card first (the only required part), then the
+  // trip page, then optional settings folded away.
+  fieldsets: [
+    {
+      name: "card",
+      title: "1. La carte du trip",
+      description: "Ce qui s'affiche sur l'accueil et la page Trips. Titre, adresse et photo suffisent pour publier.",
+    },
+    {
+      name: "page",
+      title: "2. La page du trip (facultatif)",
+      description: "Tout est facultatif : une partie laissée vide n'apparaît pas sur le site.",
+    },
+    {
+      name: "settings",
+      title: "3. Réglages (facultatif)",
+      options: { collapsible: true, collapsed: true },
+    },
+  ],
   orderings: [
     { title: "Ordre d'affichage", name: "orderRankAsc", by: [{ field: "orderRank", direction: "asc" }] },
   ],
@@ -21,61 +38,102 @@ export default defineType({
     }),
   },
   fields: [
+    // 1. Card (home + Trips page)
     defineField({
       name: "title",
       title: "Titre du trip",
+      description: "Ex. « London Carnival ».",
       type: "localizedString",
-      group: "content",
+      fieldset: "card",
       validation: (Rule) =>
         Rule.custom((value?: { fr?: string }) => (value?.fr ? true : "Ajoute au moins le titre en français.")),
     }),
     defineField({
-      name: "orderRank",
-      title: "Ordre d'affichage",
-      description: "1 = affiché en premier sur le site. Laisse vide pour mettre le trip à la fin.",
-      type: "number",
-      group: "settings",
-      validation: (Rule) => Rule.min(1).integer(),
-    }),
-    defineField({
       name: "slug",
-      title: "Adresse de la page (URL)",
-      description: "Ex. london-carnival → frenchsocacrew.com/trips/london-carnival",
+      title: "Adresse de la page",
+      description: "Clique sur « Générer » : l'adresse est créée à partir du titre (ex. frenchsocacrew.com/trips/london-carnival).",
       type: "localizedSlug",
-      group: "content",
+      fieldset: "card",
       validation: (Rule) =>
         Rule.custom((value?: { fr?: { current?: string } }) =>
-          value?.fr?.current ? true : "Clique sur « Generate » pour créer l'URL du trip.",
+          value?.fr?.current ? true : "Clique sur « Générer » pour créer l'adresse de la page.",
         ),
     }),
-    defineField({ name: "city", title: "Ville", type: "localizedString", group: "content" }),
-    defineField({ name: "eyebrow", title: "Sur-titre", description: "Courte accroche au-dessus du titre (ex. « Carnaval d'été »).", type: "localizedString", group: "content", validation: (Rule) => Rule.custom(maxChars(50)).warning() }),
-    defineField({ name: "description", title: "Description courte", type: "localizedText", group: "content", validation: (Rule) => Rule.custom(maxChars(220)).warning() }),
-    defineField({ name: "heroDescription", title: "Texte du hero", type: "localizedText", group: "content", validation: (Rule) => Rule.custom(maxChars(300)).warning() }),
     defineField({
       name: "image",
-      title: "Image de carte",
-      description: "Image utilisée dans les listes et cartes du site.",
+      title: "Photo de la carte",
       type: "mediaItem",
-      group: "media",
-      validation: (Rule) => Rule.required().error("Ajoute l'image de carte du trip."),
+      fieldset: "card",
+      validation: (Rule) => Rule.required().error("Ajoute la photo du trip."),
     }),
+    defineField({
+      name: "city",
+      title: "Ville",
+      description: "Petit texte au-dessus du titre sur l'accueil (ex. London).",
+      type: "localizedString",
+      fieldset: "card",
+    }),
+    defineField({
+      name: "eyebrow",
+      title: "Accroche",
+      description: "Petit texte au-dessus du titre sur la page Trips et sur la page du trip (ex. « Notting Hill Carnival »).",
+      type: "localizedString",
+      fieldset: "card",
+      validation: (Rule) => Rule.custom(maxChars(50)).warning(),
+    }),
+    defineField({
+      name: "description",
+      title: "Description courte",
+      description: "2 phrases maximum, sous le titre de la carte.",
+      type: "localizedText",
+      fieldset: "card",
+      validation: (Rule) => Rule.custom(maxChars(220)).warning(),
+    }),
+    defineField({
+      name: "badge",
+      title: "Étiquette sur la photo",
+      description: "Facultatif (ex. « Complet », « Nouveau »).",
+      type: "localizedString",
+      fieldset: "card",
+      validation: (Rule) => Rule.custom(maxChars(22)).warning(),
+    }),
+
+    // 2. Trip page
     defineField({
       name: "heroImage",
-      title: "Image hero",
-      description: "Grande image d'ouverture de la page trip.",
+      title: "Grande photo d'ouverture",
+      description: "Si vide, la photo de la carte est reprise.",
       type: "mediaItem",
-      group: "media",
+      fieldset: "page",
     }),
-    defineField({ name: "badge", title: "Badge", description: "Petite étiquette sur la carte (ex. « Complet », « Nouveau »).", type: "localizedString", group: "content", validation: (Rule) => Rule.custom(maxChars(22)).warning() }),
-    defineField({ name: "introTitle", title: "Titre d'introduction", type: "localizedString", group: "content" }),
-    defineField({ name: "introParagraphs", title: "Paragraphes d'introduction", type: "array", of: [{ type: "localizedText" }], group: "content" }),
+    defineField({
+      name: "heroDescription",
+      title: "Texte d'ouverture",
+      description: "Si vide, la description courte est reprise.",
+      type: "localizedText",
+      fieldset: "page",
+      validation: (Rule) => Rule.custom(maxChars(300)).warning(),
+    }),
+    defineField({
+      name: "introTitle",
+      title: "Présentation : titre",
+      description: "Ex. « Le carnaval de Londres. »",
+      type: "localizedString",
+      fieldset: "page",
+    }),
+    defineField({
+      name: "introParagraphs",
+      title: "Présentation : paragraphes",
+      type: "array",
+      of: [{ type: "localizedText" }],
+      fieldset: "page",
+    }),
     defineField({
       name: "experiences",
-      title: "Moments / expériences",
-      description: "Les grandes séquences du trip visibles sur la page détail.",
+      title: "Programme",
+      description: "Les grands moments du trip (ex. Vendredi : J'Ouvert). Clique sur « Ajouter » pour chaque moment.",
       type: "array",
-      group: "content",
+      fieldset: "page",
       options: { modal: { type: "dialog", width: 2 } },
       of: [
         {
@@ -86,20 +144,32 @@ export default defineType({
           },
           fields: [
             defineField({ name: "title", title: "Titre", type: "localizedString" }),
-            defineField({ name: "dateLabel", title: "Repère date / moment", type: "localizedString" }),
+            defineField({ name: "dateLabel", title: "Jour / moment", description: "Ex. « Vendredi soir ».", type: "localizedString" }),
             defineField({ name: "description", title: "Description", type: "localizedText" }),
-            defineField({
-              name: "image",
-              title: "Image",
-              description: "Photo liée à ce moment du trip.",
-              type: "mediaItem",
-            }),
-            defineField({ name: "includes", title: "Inclus / points clés", type: "array", of: [{ type: "localizedString" }] }),
+            defineField({ name: "image", title: "Photo", type: "mediaItem" }),
+            defineField({ name: "includes", title: "Points clés", description: "Une ligne par point (facultatif).", type: "array", of: [{ type: "localizedString" }] }),
           ],
         },
       ],
     }),
-    defineField({ name: "pricingOptions", title: "Offres / packs", type: "array", of: [{ type: "pricingOption" }], group: "content", options: { modal: { type: "dialog", width: 2 } } }),
-    defineField({ name: "seo", title: "SEO", type: "seo", group: "seo" }),
+    defineField({
+      name: "pricingOptions",
+      title: "Packs et prix",
+      type: "array",
+      of: [{ type: "pricingOption" }],
+      fieldset: "page",
+      options: { modal: { type: "dialog", width: 2 } },
+    }),
+
+    // 3. Settings
+    defineField({
+      name: "orderRank",
+      title: "Position dans la liste",
+      description: "1 = affiché en premier. Si vide, le trip se met après les autres.",
+      type: "number",
+      fieldset: "settings",
+      validation: (Rule) => Rule.min(1).integer(),
+    }),
+    defineField({ name: "seo", title: "Référencement Google", type: "seo", fieldset: "settings" }),
   ],
 });

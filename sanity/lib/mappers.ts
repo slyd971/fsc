@@ -100,12 +100,13 @@ export function mapTripPreview(trip: CmsTrip, locale: Locale): DestinationPrevie
     return null;
   }
 
-  const media = imageUrl(trip.image, locale, "/fsc-crew-1.jpg", "Trip image");
+  const title = localize(trip.title, locale, "Trip");
+  const media = imageUrl(trip.image, locale, "/fsc-crew-1.jpg", `French Soca Crew – ${title}`);
 
   return {
     slug: slug as DestinationPreview["slug"],
-    city: localize(trip.city, locale, "Destination"),
-    title: localize(trip.title, locale, "Destination"),
+    city: localize(trip.city, locale, ""),
+    title,
     eyebrow: localize(trip.eyebrow, locale, ""),
     description: localize(trip.description, locale, ""),
     image: media.image,

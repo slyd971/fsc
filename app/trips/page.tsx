@@ -53,9 +53,11 @@ export default async function TripsPage() {
                   className="aspect-[4/3] w-full rounded-[1.6rem] object-cover sm:rounded-[2rem]"
                 />
                 <div className="pt-5 md:pt-6">
-                  <div className="text-[10px] uppercase tracking-[0.28em] text-[var(--accent)]">
-                    {destination.eyebrow}
-                  </div>
+                  {destination.eyebrow ? (
+                    <div className="text-[10px] uppercase tracking-[0.28em] text-[var(--accent)]">
+                      {destination.eyebrow}
+                    </div>
+                  ) : null}
                   <h2 className="display-font mt-3 text-4xl uppercase md:text-5xl">
                     {destination.title}
                   </h2>

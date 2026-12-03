@@ -32,10 +32,9 @@ export function DestinationPageTemplate({
         locale={locale}
       />
 
-      <CarnivalIntroSection
-        title={page.introTitle}
-        paragraphs={introParagraphs}
-      />
+      {page.introTitle || introParagraphs.length ? (
+        <CarnivalIntroSection title={page.introTitle} paragraphs={introParagraphs} />
+      ) : null}
 
       {experiences.length > 0 ? (
         <section className="section-divider relative py-14 md:py-20 xl:py-24">

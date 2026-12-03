@@ -53,11 +53,13 @@ export default defineType({
 
     defineField({
       name: "alt",
-      title: "Texte alternatif",
+      title: "Description de la photo (conseillé)",
       description: "Décris en une phrase ce que montre la photo (ex. « Le crew en costume sur la road de Londres »). Lu par les malvoyants et par Google.",
       type: "localizedString",
       validation: (Rule) => [
-        Rule.custom((value?: { fr?: string }) => (value?.fr?.trim() ? true : "Ajoute une description de la photo en français.")),
+        Rule.custom((value?: { fr?: string }) =>
+          value?.fr?.trim() ? true : "Conseillé : décris la photo en une phrase (sinon le site met un texte par défaut).",
+        ).warning(),
         Rule.custom(maxChars(125)).warning(),
       ],
     }),

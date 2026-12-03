@@ -51,9 +51,13 @@ Le bouton « Réserver sur WhatsApp » de la section contact ouvre ce WhatsApp.
 
 ### Ajouter un trip
 
-🌍 **Trips** → bouton **+** en haut de la liste.
+🌍 **Trips** → bouton **+** en haut de la liste. Le formulaire tient sur une seule page, en 3 parties :
 
-Remplissez au minimum : **Titre**, **Image de carte**, **Description courte**, puis cliquez sur **Générer** dans **Adresse de la page (URL)**. L'URL est ensuite verrouillée pour ne jamais casser un lien déjà partagé (un administrateur peut la changer). Dans l'onglet **Réglages**, l'**Ordre d'affichage** définit la position (1 = en premier).
+1. **La carte du trip** (accueil et page Trips) : seuls le **Titre**, l'**Adresse de la page** (cliquez sur **Générer**) et la **Photo** sont obligatoires. Ville, accroche, description et étiquette sont conseillées.
+2. **La page du trip** : tout est facultatif. Une partie laissée vide n'apparaît pas ; sans grande photo ni texte d'ouverture, ceux de la carte sont repris.
+3. **Réglages** (replié) : la **Position dans la liste** (1 = en premier) et le référencement Google.
+
+Cliquez sur **Publier** : le trip apparaît automatiquement sur l'accueil et sur la page Trips. L'adresse est ensuite verrouillée pour ne jamais casser un lien déjà partagé (un administrateur peut la changer).
 
 ### Ajouter des photos à la galerie
 
@@ -98,7 +102,7 @@ Le Studio contrôle ces consignes pendant la saisie : **rouge = bloquant** (Publ
 |---|---|
 | JPG, PNG ou WebP | Les autres formats sont refusés à l'import |
 | 2000 px de large idéalement | 🟠 si moins de 1200 px (photo floue) |
-| Description de la photo (texte alternatif) | Facultative dans la galerie ; 🔴 si vide pour les autres photos · 🟠 au-delà de 125 caractères |
+| Description de la photo (texte alternatif) | Conseillée : 🟠 si vide ou au-delà de 125 caractères (jamais bloquant) |
 | Inutile de compresser | Le site redimensionne et optimise tout seul |
 
 - **iPhone** : les photos HEIC sont refusées. Partagez-les en JPG, ou réglez *Réglages › Appareil photo › Formats › Le plus compatible*.
